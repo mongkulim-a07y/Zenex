@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | Zenex</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/profile.css">
+</head>
+<body>
+  <header class="header" id="site-header"></header>
+
+  <!-- Owner: Im Sopheakmongkul -->
+  <main class="container page">
+    <h1 class="page-title">My profile</h1>
+
+    <!-- Shown to guests (profile.js decides) -->
+    <div class="empty-box" id="profile-login" style="display: none;">
+      <p>Log in to see your profile and wishlist.</p>
+      <button class="btn btn-primary" onclick="openLoginPopup()">Log in</button>
+    </div>
+
+    <!-- Shown to logged-in users -->
+    <div class="profile-layout" id="profile-area" style="display: none;">
+
+      <!-- Left: summary card (profile.js fills it) -->
+      <aside class="profile-card" id="profile-card"></aside>
+
+      <!-- Right: tabs -->
+      <section>
+        <div class="profile-tabs">
+          <button class="tab active" id="tab-info" onclick="showTab('info')">Personal info</button>
+          <button class="tab" id="tab-wishlist" onclick="showTab('wishlist')">Wishlist (<span id="tab-wish-count">0</span>)</button>
+        </div>
+
+        <!-- Tab 1: personal info -->
+        <div id="info-panel" class="fade-in">
+          <form id="profile-form" class="profile-form" onsubmit="submitProfile(event)" novalidate>
+            <div class="form-group">
+              <label for="profile-name">Full name</label>
+              <input type="text" id="profile-name">
+            </div>
+            <div class="form-group">
+              <label for="profile-email">Email</label>
+              <input type="email" id="profile-email" disabled>
+              <p class="form-note">Your email is your login, so it cannot be changed.</p>
+            </div>
+            <div class="form-group">
+              <label for="profile-phone">Phone number (optional)</label>
+              <input type="tel" id="profile-phone" placeholder="012 345 678">
+            </div>
+            <div class="form-group">
+              <label for="profile-address">Delivery address</label>
+              <textarea id="profile-address" rows="3" placeholder="House, street, city"></textarea>
+              <p class="form-note">Saved addresses are filled in for you at checkout.</p>
+            </div>
+            <p class="form-error" id="profile-error"></p>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </form>
+        </div>
+
+        <!-- Tab 2: wishlist -->
+        <div id="wishlist-panel" class="fade-in" style="display: none;">
+          <div class="product-grid" id="wish-grid"></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+  <div id="popup-area"></div>
+
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/profile.js"></script>
+</body>
+</html>

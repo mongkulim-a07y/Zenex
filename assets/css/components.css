@@ -12,7 +12,11 @@
   position: sticky;   /* the header stays at the top when you scroll */
   top: 0;
   z-index: 10;
-  background: #ffffff;
+  /* The header is filled by JavaScript a moment after the page appears.
+     min-height keeps its space, and the background already draws the black
+     top bar (44px), so the page does not jump or flash while it loads. */
+  min-height: 117px;
+  background: linear-gradient(var(--black) 44px, #ffffff 44px);
   border-bottom: 1px solid var(--border);
 }
 
@@ -369,6 +373,46 @@
   padding: 8px 12px;
 }
 
+/* Heart (wishlist) button in the top-right corner of a card
+   (added by Im Sopheakmongkul for the wishlist) */
+.card {
+  position: relative;
+}
+
+.wish-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: #ffffff;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.wish-btn:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+.wish-btn.saved {
+  color: var(--red);
+}
+
+/* Bigger heart that sits in a row next to "Add to Cart" (product page).
+   Use both classes: class="wish-btn wish-btn-large" */
+.wish-btn-large {
+  position: static;   /* not in the corner: stays in its place in the row */
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+}
+
 
 /* ============ 4. FORMS ============ */
 
@@ -548,11 +592,44 @@ textarea {
   font-weight: 600;
   color: var(--grey);
   cursor: pointer;
+  transition: color 0.25s, border-color 0.25s;   /* smooth change, no jump */
+}
+
+.tab:hover {
+  color: var(--black);
 }
 
 .tab.active {
   color: var(--black);
   border-bottom-color: var(--blue);
+}
+
+/* Tab panels fade in and slide up a little when they appear.
+   The animation plays every time the panel goes from display: none to visible. */
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* People who turn off animations in their system settings see no movement */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+
+  .tab {
+    transition: none;
+  }
 }
 
 .popup-intro {
@@ -613,6 +690,11 @@ textarea {
 }
 
 @media (min-width: 1024px) {
+  /* The header is taller on big screens (see .header above) */
+  .header {
+    min-height: 133px;
+  }
+
   /* Top bar: 3 parts */
   .topbar-inner {
     justify-content: space-between;

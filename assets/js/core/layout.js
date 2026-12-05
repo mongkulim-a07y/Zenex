@@ -10,6 +10,7 @@
      formatPrice(12.5)            -> "$12.50"
      createProductCard(product)   -> HTML text of one product card
      handleAddToCart(id)          -> adds 1 item and shows a message
+     handleWishlist(id, button)   -> heart button: add to / remove from wishlist
      showMessage("Saved!")        -> small message at the bottom of the screen
      openLoginPopup(afterLogin)   -> login / sign-up popup
      updateCartCount()            -> refresh the number on the cart icon
@@ -64,6 +65,8 @@ function showHeader(activePage) {
       <div class="account-menu" id="account-menu">
         <p class="account-name">${user.name}</p>
         <p class="account-email">${user.email}</p>
+        <a href="profile.html">My profile</a>
+        <a href="profile.html?tab=wishlist">Wishlist</a>
         <a href="history.html">Purchase history</a>
         <button onclick="logoutUser()">Log out</button>
       </div>`;
@@ -104,6 +107,10 @@ function showHeader(activePage) {
 
       <div class="header-icons">
         <a href="shop.html" class="icon-btn"><img src="assets/images/icons/search.svg" alt="Search"></a>
+        <a href="profile.html?tab=wishlist" class="icon-btn">
+          <img src="assets/images/icons/heart.svg" alt="Wishlist">
+          <span class="cart-count" id="wish-count">0</span>
+        </a>
         <a href="cart.html" class="icon-btn">
           <img src="assets/images/icons/cart.svg" alt="Cart">
           <span class="cart-count" id="cart-count">0</span>
@@ -114,6 +121,7 @@ function showHeader(activePage) {
     </div>`;
 
   updateCartCount();
+  updateWishCount();
 }
 
 // Show the number of items on the cart icon
@@ -121,6 +129,14 @@ function updateCartCount() {
   const countElement = document.getElementById("cart-count");
   if (countElement) {
     countElement.textContent = getCartCount();
+  }
+}
+
+// Show the number of products on the heart (wishlist) icon
+function updateWishCount() {
+  const countElement = document.getElementById("wish-count");
+  if (countElement) {
+    countElement.textContent = getWishlist().length;
   }
 }
 
@@ -221,8 +237,17 @@ function submitNewsletter(event) {
 // Returns the HTML text of one product card.
 // Use it like: grid.innerHTML += createProductCard(product);
 function createProductCard(product) {
+  // Filled red heart if the product is already in the wishlist
+  let heart = "♡";
+  let heartClass = "wish-btn";
+  if (isInWishlist(product.id)) {
+    heart = "♥";
+    heartClass = "wish-btn saved";
+  }
+
   return `
     <article class="card">
+      <button class="${heartClass}" onclick="handleWishlist(${product.id}, this)" aria-label="Save ${product.title} to wishlist">${heart}</button>
       <a href="product.html?id=${product.id}" class="card-link">
         <p class="card-category">${getCategoryLabel(product.category)}</p>
         <img src="${product.image}" alt="${product.alt}" class="card-img">
@@ -238,6 +263,28 @@ function handleAddToCart(id) {
   addToCart(id, 1); // from store.js
   const product = getProductById(id);
   showMessage(product.title + " added to cart.");
+}
+
+// Called by every heart button. "button" is the heart that was clicked
+// (we pass it with  onclick="handleWishlist(3, this)").
+function handleWishlist(id, button) {
+  const added = toggleWishlist(id); // from store.js
+  const product = getProductById(id);
+
+  if (added) {
+    button.textContent = "♥";
+    button.classList.add("saved");
+    showMessage(product.title + " saved to your wishlist.");
+  } else {
+    button.textContent = "♡";
+    button.classList.remove("saved");
+    showMessage(product.title + " removed from your wishlist.");
+  }
+
+  // On the profile page, redraw the wishlist so the removed card disappears
+  if (currentPage === "profile") {
+    showWishlist(); // from pages/profile.js
+  }
 }
 
 
@@ -336,7 +383,7 @@ document.getElementById("popup-area").innerHTML = `
       </div>
       <p class="popup-intro">Log in or create an account. Your cart will be kept.</p>
 
-      <form id="login-form" onsubmit="submitLogin(event)" novalidate>
+      <form id="login-form" class="fade-in" onsubmit="submitLogin(event)" novalidate>
         <div class="form-group">
           <label for="login-email">Email</label>
           <input type="email" id="login-email">
@@ -349,7 +396,7 @@ document.getElementById("popup-area").innerHTML = `
         <button type="submit" class="btn btn-primary btn-full">Log in</button>
       </form>
 
-      <form id="signup-form" onsubmit="submitSignup(event)" novalidate>
+      <form id="signup-form" class="fade-in" onsubmit="submitSignup(event)" novalidate>
         <div class="form-group">
           <label for="signup-name">Full name</label>
           <input type="text" id="signup-name">

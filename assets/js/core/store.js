@@ -8,7 +8,8 @@
 
    What we save:
      "zenex_cart"     [ { id: 1, qty: 2 }, ... ]
-     "zenex_users"    [ { name, email, password }, ... ]   (demo only!)
+     "zenex_wishlist" [ 3, 7, 12 ]   (just the product ids)
+     "zenex_users"    [ { name, email, password, phone, address }, ... ]   (demo only!)
      "zenex_session"  the email of the logged-in user
      "zenex_orders"   [ { orderId, email, date, items, total, ... }, ... ]
    ========================================================================== */
@@ -105,6 +106,56 @@ function getCartTotal() {
 }
 
 
+/* --------------------------- WISHLIST --------------------------- */
+// Works like the cart: saved in this browser, no login needed.
+
+// Get the wishlist: an array of product ids, e.g. [3, 7, 12]
+function getWishlist() {
+  const text = localStorage.getItem("zenex_wishlist");
+  if (text === null) {
+    return [];
+  }
+  return JSON.parse(text);
+}
+
+function saveWishlist(wishlist) {
+  localStorage.setItem("zenex_wishlist", JSON.stringify(wishlist));
+  updateWishCount(); // from layout.js
+}
+
+// Is this product in the wishlist? (true / false)
+function isInWishlist(id) {
+  return getWishlist().includes(id);
+}
+
+// Add the product if it is not in the wishlist, remove it if it is.
+// Returns true if it was added, false if it was removed.
+function toggleWishlist(id) {
+  const wishlist = getWishlist();
+
+  if (wishlist.includes(id)) {
+    saveWishlist(wishlist.filter((itemId) => itemId !== id));
+    return false;
+  }
+
+  wishlist.push(id);
+  saveWishlist(wishlist);
+  return true;
+}
+
+// The wishlist as full product objects (for showing cards)
+function getWishlistProducts() {
+  const products = [];
+  for (const id of getWishlist()) {
+    const product = getProductById(id); // from data.js
+    if (product) {
+      products.push(product);
+    }
+  }
+  return products;
+}
+
+
 /* --------------------------- ACCOUNTS --------------------------- */
 // Demo only: accounts are saved in this browser and are NOT secure.
 
@@ -181,6 +232,39 @@ function getCurrentUser() {
     return null;
   }
   return user;
+}
+
+// Save the personal info of the logged-in user (profile page).
+// The email cannot be changed, because orders are linked to it.
+// Returns an error message, or "" if everything is OK.
+function updateProfile(name, phone, address) {
+  name = name.trim();
+  phone = phone.trim();
+  address = address.trim();
+
+  if (name === "") {
+    return "Please enter your name.";
+  }
+
+  // Phone is optional. If given: only numbers (a "+" at the start is OK), at least 8 digits
+  const digits = phone.replaceAll(" ", "");
+  if (digits !== "" && (isNaN(Number(digits)) || digits.length < 8)) {
+    return "Please enter a valid phone number, e.g. 012 345 678.";
+  }
+
+  const email = localStorage.getItem("zenex_session");
+  const users = getUsers();
+  const user = users.find((user) => user.email === email);
+  if (!user) {
+    return "Please log in again.";
+  }
+
+  // user points into the users array, so changing it changes the array
+  user.name = name;
+  user.phone = phone;
+  user.address = address;
+  localStorage.setItem("zenex_users", JSON.stringify(users));
+  return "";
 }
 
 

@@ -1,0 +1,123 @@
+/* ==========================================================================
+   Zenex: pages/profile.css (profile.html only)
+   Owner: Im Sopheakmongkul
+   Mobile-first: phone styles first, bigger screens at the bottom.
+   ========================================================================== */
+
+/* Phones: summary card on top, tabs below (one column) */
+.profile-layout {
+  grid-template-columns: 1fr;   /* "display: grid" is set by profile.js */
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+
+/* ---------- Summary card (left) ---------- */
+.profile-card {
+  align-self: start;
+  padding: 24px;
+  border-radius: 8px;
+  background: var(--light-bg);
+  text-align: center;
+}
+
+.profile-avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.profile-name {
+  font-size: 20px;
+}
+
+.profile-email {
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: var(--grey);
+  word-break: break-all;   /* long emails wrap instead of overflowing */
+}
+
+/* Two numbers side by side: Orders | Wishlist */
+.profile-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.profile-stats a {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--black);
+  text-decoration: none;
+}
+
+.profile-stats a:hover {
+  color: var(--blue);
+}
+
+.profile-stats strong {
+  font-size: 22px;
+}
+
+.profile-stats span {
+  font-size: 12px;
+  color: var(--grey);
+}
+
+
+/* ---------- Tabs (right) ---------- */
+/* .tab and .tab.active come from components.css (same as the login popup) */
+.profile-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+
+.profile-tabs .tab {
+  font-size: 15px;
+}
+
+.profile-form {
+  max-width: 560px;
+}
+
+/* Disabled email field looks grey */
+.profile-form input:disabled {
+  background: var(--light-bg);
+  color: var(--grey);
+}
+
+/* The empty message uses the whole width of the product grid */
+.wish-empty {
+  grid-column: 1 / -1;
+}
+
+
+/* ---------- Bigger screens ---------- */
+@media (min-width: 768px) {
+  /* Wishlist: 3 cards per row (the profile card takes space on desktop) */
+  #wish-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Summary card on the left (280px), tabs on the right */
+  .profile-layout {
+    grid-template-columns: 280px 1fr;
+  }
+}

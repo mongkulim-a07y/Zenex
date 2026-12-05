@@ -3,21 +3,60 @@
 showHeader("history");
 showFooter();
 
-/* TODO (Im Sopheakmongkul):
+function showHistory() {
+  const user = getCurrentUser();
+  const list = document.getElementById("order-list");
 
-   1. const user = getCurrentUser();
-      const list = document.getElementById("order-list");
+  // Not logged in: ask the user to log in (the page reloads after login)
+  if (!user) {
+    list.innerHTML = `
+      <div class="empty-box">
+        <p>Log in to see your orders.</p>
+        <button class="btn btn-primary" onclick="openLoginPopup()">Log in</button>
+      </div>`;
+    return;
+  }
 
-   2. If nobody is logged in (if (!user) { ... }):
-        list.innerHTML = `<div class="empty-box">
-            <p>Log in to see your orders.</p>
-            <button class="btn btn-primary" onclick="openLoginPopup()">Log in</button>
-          </div>`;
-      (After login the page reloads and shows the orders.)
+  const orders = getOrders(user.email); // newest first
 
-   3. Otherwise: const orders = getOrders(user.email);   // newest first
-        - if orders.length === 0: show "No orders yet" + a link to shop.html
-        - else loop with for...of and build one <article class="order-card">
-          per order: order.orderId, order.date, a list of
-          item.title + " × " + item.qty, and formatPrice(order.total)
-*/
+  // Logged in, but no orders yet
+  if (orders.length === 0) {
+    list.innerHTML = `
+      <div class="empty-box">
+        <p>No orders yet.</p>
+        <a href="shop.html" class="btn btn-primary">Start shopping</a>
+      </div>`;
+    return;
+  }
+
+  // One card per order
+  let html = `<p class="history-count">${orders.length} order(s) for ${user.email}</p>`;
+
+  for (const order of orders) {
+    let itemRows = "";
+    for (const item of order.items) {
+      itemRows += `
+        <li>
+          <span>${item.title} × ${item.qty}</span>
+          <span>${formatPrice(item.price * item.qty)}</span>
+        </li>`;
+    }
+
+    html += `
+      <article class="order-card">
+        <div class="order-head">
+          <div>
+            <p class="order-id">${order.orderId}</p>
+            <p class="order-date">${order.date}</p>
+          </div>
+          <p class="order-total">${formatPrice(order.total)}</p>
+        </div>
+        <ul class="order-items">${itemRows}</ul>
+        <p class="order-address">Deliver to: ${order.name}, ${order.address}</p>
+      </article>`;
+  }
+
+  list.innerHTML = html;
+}
+
+showHistory();

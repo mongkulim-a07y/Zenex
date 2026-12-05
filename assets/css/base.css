@@ -22,6 +22,37 @@
   box-sizing: border-box;
 }
 
+/* Poppins font, saved in assets/fonts/ (no internet needed, pages load faster).
+   One @font-face per weight: 400 normal, 500 medium, 600 semi-bold, 700 bold.
+   font-display: swap shows the text at once in Arial, then switches to Poppins. */
+@font-face {
+  font-family: "Poppins";
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/poppins-600.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/poppins-700.woff2") format("woff2");
+}
+
 body {
   margin: 0;
   font-family: "Poppins", Arial, sans-serif;

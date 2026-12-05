@@ -9,7 +9,8 @@ The scripts are plain `<script src>` tags, not modules, so the site also works f
 ## Folder structure
 ```
 Zenex/
-├── index.html  shop.html  product.html  cart.html  history.html   ← the 5 pages
+├── index.html  shop.html  product.html  cart.html  history.html   ← the 5 main pages
+├── profile.html                                                   ← personal info + wishlist tabs
 ├── assets/
 │   ├── css/
 │   │   ├── base.css            colours, fonts, reset, layout helpers
@@ -18,6 +19,7 @@ Zenex/
 │   ├── js/
 │   │   ├── core/               shared on every page: data.js, store.js, layout.js
 │   │   └── pages/              one file per page (home, shop, product, cart, history)
+│   ├── fonts/                  Poppins font files (400, 500, 600, 700)
 │   └── images/
 │       ├── icons/              logo, search, cart, user, social, feature icons
 │       ├── products/           real product photos go here
@@ -33,7 +35,7 @@ Zenex/
 ## Who owns what
 | Member | Files |
 |---|---|
-| Im Sopheakmongkul | `js/core/store.js`, `js/core/layout.js`, `cart.html` + `pages/cart.js` + `pages/cart.css`, `history.html` + `pages/history.js` + `pages/history.css` |
+| Im Sopheakmongkul | `js/core/store.js`, `js/core/layout.js`, `cart.html` + `pages/cart.js` + `pages/cart.css`, `history.html` + `pages/history.js` + `pages/history.css`, `profile.html` + `pages/profile.js` + `pages/profile.css` (wishlist + personal info) |
 | Kna Seva | `css/base.css`, `css/components.css`, `index.html` + `pages/home.js` + `pages/home.css`, responsive + accessibility pass |
 | Bou Kolheng | `js/core/data.js` + `images/products/`, `shop.html` + `pages/shop.js` + `pages/shop.css`, `product.html` + `pages/product.js` + `pages/product.css` |
 
@@ -61,16 +63,17 @@ All scripts share the same variables, so two files must not create the same name
 
 **Storage (`store.js`):**
 - Cart: `getCart()`, `addToCart(id, qty)`, `updateQty(id, qty)`, `removeFromCart(id)`, `clearCart()`, `getCartCount()`, `getCartItems()` → `[{ product, qty, subtotal }]`, `getCartTotal()`
-- Accounts: `signUp(name, email, password)` and `login(email, password)` return an error message, or `""` if OK. Also `logout()`, `getCurrentUser()` (the user object, or `null`).
+- Wishlist: `getWishlist()` (array of ids), `isInWishlist(id)`, `toggleWishlist(id)` (returns `true` if added), `getWishlistProducts()`
+- Accounts: `signUp(name, email, password)` and `login(email, password)` return an error message, or `""` if OK. Also `logout()`, `getCurrentUser()` (the user object `{ name, email, phone, address }`, or `null`), `updateProfile(name, phone, address)` (error message or `""`).
 - Orders: `placeOrder(name, email, address)` saves the order, empties the cart and returns the order. `getOrders(email)` returns that user's orders, newest first.
 - `isValidEmail(email)`
 
-**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text), `handleAddToCart(id)`, `formatPrice(price)`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
+**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text, includes the ♡ wishlist button), `handleAddToCart(id)`, `handleWishlist(id, button)`, `formatPrice(price)`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
 
 **CSS classes:** `.container`, `.page`, `.page-title`, `.section`, `.section-head`, `.btn` + `.btn-primary` / `.btn-outline` / `.btn-white` / `.btn-full`, `.chip` (+ `.active`), `.product-grid`, `.card`, `.form-group`, `.form-error`, `.empty-box`.
 Put page-specific styles in that page's file in `assets/css/pages/`.
 
-**Design:** based on the *eCommerce Template – Tech Store* (Figma Community, screenshots in `docs/design/`). Font: Poppins (Google Fonts; without internet it falls back to Arial). Main colour `#0156FF`, black top bar and footer. The header switches to the ☰ menu below 1024 px.
+**Design:** based on the *eCommerce Template – Tech Store* (Figma Community, screenshots in `docs/design/`). Font: Poppins, saved in `assets/fonts/` and loaded by `@font-face` in `base.css` (works offline, no Google Fonts link needed in the HTML). Main colour `#0156FF`, black top bar and footer. The header switches to the ☰ menu below 1024 px.
 
 ## localStorage keys
-`zenex_cart`, `zenex_users`, `zenex_session`, `zenex_orders`. To reset everything, open DevTools → Application → Local Storage and clear them.
+`zenex_cart`, `zenex_wishlist`, `zenex_users`, `zenex_session`, `zenex_orders`. To reset everything, open DevTools → Application → Local Storage and clear them.

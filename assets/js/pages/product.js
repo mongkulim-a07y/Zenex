@@ -27,6 +27,24 @@ const product = getProductById(productId); // from data.js (undefined if not fou
           <button class="btn btn-primary" onclick="addThisProduct()">Add to Cart</button>
       Also change the tab title:  document.title = product.title + " | Zenex";
 
+   3b. Heart (wishlist) button next to "Add to Cart" (added by Im Sopheakmongkul).
+       Before building the HTML, choose the heart:
+          let heart = "♡";
+          let heartClass = "wish-btn wish-btn-large";
+          if (isInWishlist(product.id)) {
+            heart = "♥";
+            heartClass = "wish-btn wish-btn-large saved";
+          }
+       Then put the two buttons in one row:
+          <div class="buy-row">
+            <button class="btn btn-primary" onclick="addThisProduct()">Add to Cart</button>
+            <button class="${heartClass}" onclick="handleWishlist(${product.id}, this)"
+                    aria-label="Save to wishlist">${heart}</button>
+          </div>
+       handleWishlist (layout.js) does the rest: it saves, changes ♡/♥ and
+       updates the heart number in the header. In product.css add:
+          .buy-row { display: flex; gap: 12px; align-items: center; }
+
    4. Write addThisProduct():
         const qty = Number(document.getElementById("qty").value);
         if qty is less than 1 or more than 99 -> show an error in #qty-error
