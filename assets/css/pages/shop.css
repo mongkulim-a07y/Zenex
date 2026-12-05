@@ -1,0 +1,7 @@
+/* ==========================================================================
+   Zenex: pages/shop.css (shop.html only)
+   Owner: Bou Kolheng
+   Write mobile-first: base styles first, then @media (min-width: 768px)
+   and (min-width: 1024px) blocks at the bottom of this file.
+   Ideas: .shop-toolbar, .filters (use display: flex + gap for the .chip buttons), .results-status
+   ========================================================================== */

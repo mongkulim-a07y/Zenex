@@ -1,0 +1,658 @@
+/* ==========================================================================
+   Zenex: components.css (loaded on every page, after base.css)
+   Owner: Kna Seva
+   1. Header   2. Buttons   3. Product cards   4. Forms
+   5. Footer   6. Login popup   7. Message (toast)   8. Bigger screens
+   ========================================================================== */
+
+
+/* ============ 1. HEADER ============ */
+
+.header {
+  position: sticky;   /* the header stays at the top when you scroll */
+  top: 0;
+  z-index: 10;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Thin black bar at the very top */
+.topbar {
+  background: var(--black);
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.topbar-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  min-height: 44px;
+  text-align: center;
+}
+
+.topbar .grey {
+  color: #a2a6b0;
+}
+
+.topbar a {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.topbar-link {
+  margin-left: 4px;
+}
+
+/* Left and right parts are hidden on phones */
+.topbar-side {
+  display: none;
+}
+
+.topbar-right {
+  align-items: center;
+  gap: 16px;
+}
+
+.topbar-right a {
+  text-decoration: none;
+}
+
+.topbar-right img {
+  width: 16px;
+}
+
+/* White bar: logo, menu, icons */
+.header-inner {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  position: relative;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: none;
+  margin-right: auto;   /* pushes everything else to the right */
+}
+
+.logo img {
+  width: 34px;
+}
+
+/* Menu: on phones it is a panel that opens with the ☰ button */
+.nav {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  padding: 16px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav.open {
+  display: block;
+}
+
+.nav-link {
+  display: block;
+  padding: 10px 0;
+  color: var(--black);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--blue);
+}
+
+.nav .btn-pill {
+  margin-top: 8px;
+}
+
+/* Icons on the right */
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.icon-btn:hover {
+  background: var(--light-bg);
+}
+
+.icon-btn img {
+  width: 22px;
+}
+
+/* Blue number on the cart icon */
+.cart-count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+
+/* Round account button */
+.account {
+  position: relative;
+  margin-left: 8px;
+}
+
+.avatar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: #dfe6f7;
+  cursor: pointer;
+}
+
+.avatar img {
+  width: 22px;
+  margin-top: 4px;
+}
+
+.avatar-user {
+  background: var(--blue);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Small menu under the avatar (hidden until clicked) */
+.account-menu {
+  display: none;
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 220px;
+  padding: 16px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.account-name {
+  font-weight: 600;
+}
+
+.account-email {
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--grey);
+}
+
+.account-menu a,
+.account-menu button {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  border: none;
+  background: none;
+  text-align: left;
+  color: var(--black);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.account-menu a:hover,
+.account-menu button:hover {
+  color: var(--blue);
+}
+
+/* ☰ button (phones only) */
+.menu-btn {
+  width: 44px;
+  height: 44px;
+  border: none;
+  background: none;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+
+/* ============ 2. BUTTONS ============ */
+
+.btn {
+  display: inline-block;
+  padding: 10px 28px;
+  border: 2px solid transparent;
+  border-radius: 50px;   /* pill shape */
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background: var(--blue-dark);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--blue);
+  border-color: var(--blue);
+}
+
+.btn-outline:hover {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.btn-white {
+  background: #ffffff;
+  color: var(--black);
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+/* Filter buttons on the shop page */
+.chip {
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  background: #ffffff;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+
+/* ============ 3. PRODUCT CARDS ============ */
+
+/* 2 cards per row on phones (4 on bigger screens, see the end) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.card:hover {
+  box-shadow: 0 12px 40px rgba(0, 20, 80, 0.16);
+}
+
+.card-link {
+  flex: 1;   /* takes the free space, so all buttons line up at the bottom */
+  color: var(--black);
+  text-decoration: none;
+}
+
+.card-category {
+  margin-bottom: 8px;
+  font-size: 11px;
+  color: var(--green);
+}
+
+.card-img {
+  width: 100%;
+  height: 160px;
+  object-fit: contain;   /* show the whole picture inside the box */
+  margin-bottom: 16px;
+  border-radius: 6px;
+  background: var(--light-bg);
+}
+
+.card-title {
+  font-size: 14px;
+}
+
+.card-link:hover .card-title {
+  color: var(--blue);
+}
+
+.card-price {
+  margin: 8px 0 16px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.card .btn {
+  padding: 8px 12px;
+}
+
+
+/* ============ 4. FORMS ============ */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #a2a6b0;
+  border-radius: 6px;
+}
+
+.form-error {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--red);
+}
+
+.form-note {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  background: var(--light-bg);
+  border-left: 4px solid var(--blue);
+  font-size: 13px;
+}
+
+/* Label that is read by screen readers but not shown on screen */
+.hidden-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+
+/* ============ 5. FOOTER ============ */
+
+.footer {
+  padding: 48px 0 24px;
+  background: var(--black);
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.newsletter {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 32px;
+}
+
+.newsletter h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+
+.newsletter p {
+  color: #c9ccd4;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.newsletter-form input {
+  flex: 1;
+  min-width: 200px;
+  background: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+.newsletter-form .form-error {
+  width: 100%;
+  color: #ff9e9e;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  border-top: 1px solid #333333;
+}
+
+.footer-title {
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #a2a6b0;
+}
+
+.footer-links li {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  border-top: 1px solid #333333;
+  color: #a2a6b0;
+}
+
+
+/* ============ 6. LOGIN POPUP ============ */
+
+/* Dark background covering the whole screen (hidden until opened) */
+.popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* The white box in the middle */
+.popup-box {
+  position: relative;
+  width: 90%;
+  max-width: 420px;
+  padding: 32px;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.popup-tabs {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 8px 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font-weight: 600;
+  color: var(--grey);
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--black);
+  border-bottom-color: var(--blue);
+}
+
+.popup-intro {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+#signup-form {
+  display: none;
+}
+
+
+/* ============ 7. MESSAGE (TOAST) ============ */
+
+.toast {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);   /* moves it back by half its width = centered */
+  z-index: 200;
+  padding: 10px 24px;
+  border-radius: 50px;
+  background: var(--black);
+  color: #ffffff;
+  font-size: 14px;
+}
+
+
+/* ============ 8. BIGGER SCREENS ============ */
+
+@media (min-width: 768px) {
+  /* 4 product cards per row */
+  .product-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .newsletter {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .newsletter-form {
+    width: 480px;
+  }
+
+  .footer-columns {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Top bar: 3 parts */
+  .topbar-inner {
+    justify-content: space-between;
+  }
+
+  .topbar-side {
+    display: flex;
+  }
+
+  .header-inner {
+    min-height: 88px;
+  }
+
+  /* Menu is always visible in one row; no ☰ button */
+  .menu-btn,
+  .mobile-only {
+    display: none;
+  }
+
+  .logo {
+    margin-right: 32px;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    position: static;
+    padding: 0;
+    border: none;
+    margin-right: auto;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+
+  .nav .btn-pill {
+    margin-top: 0;
+    padding: 8px 24px;
+  }
+}

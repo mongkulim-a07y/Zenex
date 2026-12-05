@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Zenex: base.css (loaded first on every page)
+   Owner: Kna Seva
+   Colours, font, basic element styles and layout helpers.
+   Design based on "eCommerce Template – Tech Store" (Figma Community).
+   ========================================================================== */
+
+/* Colours and sizes we reuse everywhere.
+   Use them like:  color: var(--blue);  */
+:root {
+  --blue: #0156ff;
+  --blue-dark: #0042cc;
+  --black: #000000;
+  --grey: #666666;
+  --light-bg: #f5f7ff;
+  --border: #e5e8f0;
+  --red: #c62828;
+  --green: #1b7f3b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--black);
+  background: #ffffff;
+}
+
+h1, h2, h3, p, ul {
+  margin: 0;
+}
+
+h1 { font-size: 28px; }
+h2 { font-size: 22px; font-weight: 600; }
+h3 { font-size: 15px; font-weight: 500; }
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: var(--blue);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+/* Visible outline when using the keyboard (Tab key) */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+
+/* ---------- Layout helpers ---------- */
+
+/* Centers the content and limits its width */
+.container {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* Space at the top and bottom of normal pages */
+.page {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.page-title {
+  margin-bottom: 24px;
+}
+
+.section {
+  margin-bottom: 48px;
+}
+
+/* Heading on the left, "See all" link on the right */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.section-head a {
+  font-size: 13px;
+}
+
+/* Grey box for messages like "Your cart is empty" */
+.empty-box {
+  padding: 48px 16px;
+  background: var(--light-bg);
+  border-radius: 8px;
+  text-align: center;
+  color: var(--grey);
+}
+
+
+/* ---------- Bigger screens ---------- */
+@media (min-width: 768px) {
+  h1 { font-size: 36px; }
+  h2 { font-size: 24px; }
+
+  .container {
+    padding: 0 24px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    padding: 0 32px;
+  }
+}

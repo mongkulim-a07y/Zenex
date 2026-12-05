@@ -1,0 +1,27 @@
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Node (only if npm is used later)
+node_modules/
+npm-debug.log*
+
+# OneDrive conflict copies and temp files
+*-DESKTOP-*.*
+~$*
+*.tmp
+
+# Old empty folders from before the restructure
+/css/
+/js/
+/images/
+/desgin/

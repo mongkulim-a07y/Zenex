@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart &amp; Checkout | Zenex</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/cart.css">
+</head>
+<body>
+  <header class="header" id="site-header"></header>
+
+  <!-- Owner: Im Sopheakmongkul -->
+  <main class="container page">
+    <h1 class="page-title">Your cart</h1>
+
+    <!-- cart.js puts the cart rows (or "Your cart is empty") here -->
+    <section class="section" id="cart-items"></section>
+
+    <!-- cart.js puts the total and the Checkout button here -->
+    <section class="section" id="cart-summary"></section>
+
+    <!-- Hidden until the user is logged in and clicks Checkout -->
+    <section class="section" id="checkout-section" style="display: none;">
+      <h2>Checkout</h2>
+      <form id="checkout-form" onsubmit="submitCheckout(event)" novalidate>
+        <div class="form-group">
+          <label for="checkout-name">Full name</label>
+          <input type="text" id="checkout-name">
+          <p class="form-error" id="checkout-name-error"></p>
+        </div>
+        <div class="form-group">
+          <label for="checkout-email">Email</label>
+          <input type="email" id="checkout-email">
+          <p class="form-error" id="checkout-email-error"></p>
+        </div>
+        <div class="form-group">
+          <label for="checkout-address">Delivery address</label>
+          <textarea id="checkout-address" rows="3"></textarea>
+          <p class="form-error" id="checkout-address-error"></p>
+        </div>
+        <button type="submit" class="btn btn-primary">Place order</button>
+      </form>
+    </section>
+
+    <!-- Shown after the order is placed -->
+    <section class="section" id="order-confirmation" style="display: none;"></section>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+  <div id="popup-area"></div>
+
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/cart.js"></script>
+</body>
+</html>

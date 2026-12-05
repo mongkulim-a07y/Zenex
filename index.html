@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zenex | Everyday Goods, One Store</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/home.css">
+</head>
+<body>
+  <!-- Header: filled by showHeader() in layout.js -->
+  <header class="header" id="site-header"></header>
+
+  <!-- Owner: Kna Seva -->
+  <main>
+    <!-- Hero banner -->
+    <section class="container">
+      <div class="hero">
+        <div>
+          <p class="hero-tag">New season picks</p>
+          <h1 class="hero-title">Everyday goods, one simple store</h1>
+          <p class="hero-text">Electronics, fashion, home essentials and accessories, all in one place.</p>
+          <a href="shop.html" class="btn btn-white">Shop now</a>
+        </div>
+        <!-- home.js puts one picture per category here -->
+        <div class="hero-images" id="hero-images"></div>
+      </div>
+    </section>
+
+    <!-- New products -->
+    <section class="container section">
+      <div class="section-head">
+        <h2>New products</h2>
+        <a href="shop.html">See all products</a>
+      </div>
+      <div class="product-grid" id="new-grid"></div>
+    </section>
+
+    <!-- Info strip -->
+    <div class="container">
+      <p class="info-strip">
+        <strong>No account needed to shop.</strong>
+        Fill your cart as a guest and log in only when you are ready to buy.
+        <a href="cart.html">View cart</a>
+      </p>
+    </div>
+
+    <!-- home.js puts one block per category here -->
+    <div class="container" id="category-blocks"></div>
+
+    <!-- Features -->
+    <section class="container features">
+      <div class="feature">
+        <div class="feature-icon"><img src="assets/images/icons/feature-bag.svg" alt=""></div>
+        <h2 class="feature-title">Shop as a guest</h2>
+        <p>Browse every category and fill your cart without creating an account.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><img src="assets/images/icons/feature-user.svg" alt=""></div>
+        <h2 class="feature-title">Quick checkout</h2>
+        <p>Log in or sign up at checkout and your cart is kept, with your details pre-filled.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon"><img src="assets/images/icons/feature-order.svg" alt=""></div>
+        <h2 class="feature-title">Order history</h2>
+        <p>Every order gets an order ID, and your past orders are always one click away.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: filled by showFooter() in layout.js -->
+  <footer class="footer" id="site-footer"></footer>
+
+  <!-- Login popup + message box: filled by layout.js -->
+  <div id="popup-area"></div>
+
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/home.js"></script>
+</body>
+</html>

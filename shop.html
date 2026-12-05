@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Zenex</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/pages/shop.css">
+</head>
+<body>
+  <header class="header" id="site-header"></header>
+
+  <!-- Owner: Bou Kolheng -->
+  <main class="container page">
+    <h1 class="page-title">Shop</h1>
+
+    <section class="shop-toolbar">
+      <div class="form-group">
+        <label for="search">Search products</label>
+        <input type="search" id="search" placeholder="e.g. backpack">
+      </div>
+      <!-- TODO: filter buttons (All + 4 categories), see shop.js -->
+      <div class="filters" id="filters"></div>
+    </section>
+
+    <!-- e.g. "Showing 4 products" -->
+    <p class="results-status" id="results-status"></p>
+
+    <div class="product-grid" id="product-grid"></div>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+  <div id="popup-area"></div>
+
+  <script src="assets/js/core/data.js"></script>
+  <script src="assets/js/core/store.js"></script>
+  <script src="assets/js/core/layout.js"></script>
+  <script src="assets/js/pages/shop.js"></script>
+</body>
+</html>
