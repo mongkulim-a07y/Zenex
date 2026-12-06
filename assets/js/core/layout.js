@@ -363,8 +363,20 @@ function createWishButton(product, extraClass) {
 // Returns the HTML text of one product card.
 // Use it like: grid.innerHTML += createProductCard(product);
 function createProductCard(product) {
+  // stock 0 = out of stock: the card is faded and the button becomes "Notify me"
+  const inStock = product.stock > 0;
+
+  let stockLine = `<p class="card-stock in-stock">In stock</p>`;
+  let button = `<button class="btn btn-outline btn-full" onclick="handleAddToCart(${product.id})"
+              aria-label="Add to Cart: ${product.title}">Add to Cart</button>`;
+  if (!inStock) {
+    stockLine = `<p class="card-stock">Out of stock</p>`;
+    button = `<button class="btn btn-outline btn-full" onclick="handleNotify(this)"
+              aria-label="Notify me when ${product.title} is back"><img src="assets/images/icons/bell.svg" alt="" class="btn-icon"> Notify me</button>`;
+  }
+
   return `
-    <article class="card">
+    <article class="card${inStock ? "" : " out-of-stock"}">
       <!-- picture, category pill and heart are layered on top of each other -->
       <div class="card-media">
         <!-- the title link below is the one for keyboards and screen readers -->
@@ -378,9 +390,15 @@ function createProductCard(product) {
         <h3 class="card-title">${product.title}</h3>
       </a>
       <p class="card-price">${formatPrice(product.price)}</p>
-      <button class="btn btn-outline btn-full" onclick="handleAddToCart(${product.id})"
-              aria-label="Add to Cart: ${product.title}">Add to Cart</button>
+      ${stockLine}
+      ${button}
     </article>`;
+}
+
+// "Notify me" button on an out-of-stock card (demo: nothing is sent)
+function handleNotify(button) {
+  button.textContent = "We'll notify you";
+  button.disabled = true;
 }
 
 // Called by every "Add to Cart" button on the product cards

@@ -48,6 +48,8 @@
 
 .hero-images img {
   width: 100%;
+  aspect-ratio: 4 / 3;    /* every photo gets the same shape */
+  object-fit: cover;      /* crops a photo that is a different shape */
   border-radius: var(--radius);
 }
 

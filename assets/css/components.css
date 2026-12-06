@@ -403,14 +403,62 @@
 }
 
 .card-price {
-  margin: 8px 0 16px;
+  margin: 8px 0 4px;
   font-size: 18px;
   font-weight: 600;
+}
+
+/* Stock line: a coloured dot, then the text. Red by default, green if .in-stock.
+   Both states are one line, so the cards keep the same height. */
+.card-stock {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--grey);
+}
+
+.card-stock::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e24b4a;
+}
+
+.card-stock.in-stock::before {
+  background: #1d9e75;
+}
+
+/* Out of stock: faded picture, grey name and price */
+.out-of-stock .card-img {
+  opacity: 0.45;
+}
+
+.out-of-stock .card-title,
+.out-of-stock .card-price {
+  color: #999999;
 }
 
 .card .btn {
   min-height: 44px;
   padding: 8px 4px;
+}
+
+/* Small icon inside a button (the bell on "Notify me") */
+.btn-icon {
+  display: inline-block;   /* images are block by default: this keeps it on the text line */
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  vertical-align: -3px;
+}
+
+/* The button turns dark on hover, so the black icon turns white */
+.btn:hover .btn-icon {
+  filter: invert(1);
 }
 
 /* Heart (wishlist) button

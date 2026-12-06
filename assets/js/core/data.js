@@ -3,7 +3,8 @@
    Owner: Bou Kolheng
    --------------------------------------------------------------------------
    Product shape:
-     { id, title, category, price, image, alt, description }
+     { id, title, category, price, stock, image, alt, description }
+   stock is how many are left. 0 = out of stock (the card shows "Notify me").
    category is one of: "electronics" | "fashion" | "home" | "accessories"
    ("All" is a filter option on the shop page, not a category.)
 
@@ -12,11 +13,15 @@
    "assets/images/products/wireless-earbuds.jpg", and update the alt text.
    ========================================================================== */
 
+/* heroImage = the photo in the 2 x 2 banner on the home page.
+   Save photos in assets/images/hero/ (4:3, about 800 x 600), then write the path,
+   e.g. heroImage: "assets/images/hero/electronics.jpg".
+   Leave it "" to show the first product's picture instead. */
 const CATEGORIES = [
-  { id: "electronics", label: "Electronics" },
-  { id: "fashion", label: "Fashion" },
-  { id: "home", label: "Home Essentials" },
-  { id: "accessories", label: "Accessories" }
+  { id: "electronics", label: "Electronics", heroImage: "assets/images/hero/download.jfif" },
+  { id: "fashion", label: "Fashion", heroImage: "" },
+  { id: "home", label: "Home Essentials", heroImage: "" },
+  { id: "accessories", label: "Accessories", heroImage: "" }
 ];
 
 const PRODUCTS = [
@@ -26,6 +31,7 @@ const PRODUCTS = [
     title: "Wireless Earbuds",
     category: "electronics",
     price: 39.99,
+    stock: 1,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Pair of white wireless earbuds in an open charging case",
     description: "Bluetooth 5.3 earbuds with 24-hour battery life from the charging case and touch controls."
@@ -35,7 +41,8 @@ const PRODUCTS = [
     title: "Portable Power Bank",
     category: "electronics",
     price: 24.5,
-    image: "assets/images/placeholders/placeholder-electronics.svg",
+    stock: 10,
+    image: "assets/images/products/PortablePowerBank.jpg",
     alt: "Slim black 10,000 mAh power bank with a USB-C cable",
     description: "10,000 mAh slim power bank with USB-C fast charging. Charges a phone about twice."
   },
@@ -44,6 +51,7 @@ const PRODUCTS = [
     title: "Smart Watch",
     category: "electronics",
     price: 59.0,
+    stock: 0,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Black smart watch showing step count on its screen",
     description: "Tracks steps, heart rate and sleep, and shows phone notifications. Water resistant."
@@ -53,6 +61,7 @@ const PRODUCTS = [
     title: "Bluetooth Speaker",
     category: "electronics",
     price: 32.0,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Small round blue Bluetooth speaker",
     description: "Compact speaker with rich bass, 12-hour playtime and a splash-proof body."
@@ -64,6 +73,7 @@ const PRODUCTS = [
     title: "Classic Cotton T-Shirt",
     category: "fashion",
     price: 12.99,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Folded plain white cotton t-shirt",
     description: "Soft 100% cotton t-shirt with a relaxed fit. Easy to pair with anything."
@@ -73,6 +83,7 @@ const PRODUCTS = [
     title: "Denim Jacket",
     category: "fashion",
     price: 45.0,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Light blue denim jacket on a hanger",
     description: "Timeless light-wash denim jacket with button front and two chest pockets."
@@ -82,6 +93,7 @@ const PRODUCTS = [
     title: "Everyday Sneakers",
     category: "fashion",
     price: 49.99,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Pair of white low-top sneakers",
     description: "Lightweight low-top sneakers with a cushioned sole for all-day comfort."
@@ -91,6 +103,7 @@ const PRODUCTS = [
     title: "Hooded Sweatshirt",
     category: "fashion",
     price: 29.5,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Grey hooded sweatshirt with a front pocket",
     description: "Warm fleece-lined hoodie with a kangaroo pocket and adjustable hood."
@@ -102,6 +115,7 @@ const PRODUCTS = [
     title: "Ceramic Mug Set",
     category: "home",
     price: 18.0,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Set of four matte ceramic mugs in pastel colours",
     description: "Set of four 350 ml ceramic mugs. Microwave and dishwasher safe."
@@ -111,6 +125,7 @@ const PRODUCTS = [
     title: "LED Desk Lamp",
     category: "home",
     price: 27.99,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "White adjustable LED desk lamp",
     description: "Adjustable desk lamp with three colour temperatures and a USB charging port."
@@ -120,6 +135,7 @@ const PRODUCTS = [
     title: "Cotton Bath Towel",
     category: "home",
     price: 14.5,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Rolled soft beige bath towel",
     description: "Large, absorbent and quick-drying cotton towel that stays soft wash after wash."
@@ -129,6 +145,7 @@ const PRODUCTS = [
     title: "Storage Basket",
     category: "home",
     price: 16.0,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Woven storage basket with handles",
     description: "Foldable woven basket for clothes, toys or books. Keeps any room tidy."
@@ -140,6 +157,7 @@ const PRODUCTS = [
     title: "Canvas Backpack",
     category: "accessories",
     price: 34.99,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Olive green canvas backpack",
     description: "Durable canvas backpack with a padded 15-inch laptop sleeve and side pockets."
@@ -149,6 +167,7 @@ const PRODUCTS = [
     title: "Polarized Sunglasses",
     category: "accessories",
     price: 22.0,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Black polarized sunglasses",
     description: "Lightweight frame with polarized UV400 lenses that cut glare outdoors."
@@ -158,6 +177,7 @@ const PRODUCTS = [
     title: "Leather Wallet",
     category: "accessories",
     price: 19.99,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Brown bifold leather wallet",
     description: "Slim bifold wallet in genuine leather with six card slots and a cash pocket."
@@ -167,6 +187,7 @@ const PRODUCTS = [
     title: "Stainless Water Bottle",
     category: "accessories",
     price: 15.5,
+    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Matte black stainless steel water bottle",
     description: "Double-wall insulated bottle that keeps drinks cold for 24 hours or hot for 12."

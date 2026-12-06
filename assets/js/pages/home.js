@@ -11,8 +11,12 @@ showFooter();
 /* Hero: one picture per category */
 let heroHTML = "";
 for (const category of CATEGORIES) {
-  const product = PRODUCTS.find((p) => p.category === category.id);
-  heroHTML += `<img src="${product.image}" alt="">`;
+  // use the category's own hero photo; if there is none, the first product's picture
+  let picture = category.heroImage;
+  if (picture === "") {
+    picture = PRODUCTS.find((p) => p.category === category.id).image;
+  }
+  heroHTML += `<img src="${picture}" alt="">`;
 }
 document.getElementById("hero-images").innerHTML = heroHTML;
 
