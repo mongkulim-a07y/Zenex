@@ -274,8 +274,8 @@ function showFooter() {
         <p>Be the first to hear about new products and offers.</p>
       </div>
       <form class="newsletter-form" onsubmit="submitNewsletter(event)" novalidate>
-        <label for="newsletter-email" class="hidden-label">Email address</label>
-        <input type="email" id="newsletter-email" autocomplete="email" placeholder="Your email">
+        <input type="email" id="newsletter-email" autocomplete="email" placeholder="Your email"
+               aria-label="Email address">
         <button type="submit" class="btn btn-primary">Subscribe</button>
         <p class="form-error" id="newsletter-email-error"></p>
       </form>
@@ -358,10 +358,16 @@ function createWishButton(product, extraClass) {
 function createProductCard(product) {
   return `
     <article class="card">
-      ${createWishButton(product)}
-      <a href="product.html?id=${product.id}" class="card-link">
+      <!-- picture, category pill and heart are layered on top of each other -->
+      <div class="card-media">
+        <!-- the title link below is the one for keyboards and screen readers -->
+        <a href="product.html?id=${product.id}" tabindex="-1" aria-hidden="true">
+          <img src="${product.image}" alt="${product.alt}" class="card-img">
+        </a>
         <p class="card-category">${getCategoryLabel(product.category)}</p>
-        <img src="${product.image}" alt="${product.alt}" class="card-img">
+        ${createWishButton(product)}
+      </div>
+      <a href="product.html?id=${product.id}" class="card-link">
         <h3 class="card-title">${product.title}</h3>
       </a>
       <p class="card-price">${formatPrice(product.price)}</p>
@@ -400,7 +406,7 @@ function handleWishlist(id, button) {
   // then give the keyboard focus a new place to be
   if (currentPage === "profile") {
     showWishlist(); // from pages/profile.js
-    const next = document.querySelector("#wish-grid .wish-btn, #wish-grid a");
+    const next = document.querySelector("#wish-grid .wish-btn, #wish-grid .empty-box a");
     if (next) {
       next.focus();
     }

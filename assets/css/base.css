@@ -19,6 +19,7 @@
   --control-border: #8a827c;  /* edges of inputs and buttons (easy to see) */
   --red: #b91c1c;
   --green: #3f6212;
+  --pink: #db2777;            /* saved wishlist heart */
   --radius: 4px;              /* corner roundness */
 }
 
@@ -160,18 +161,16 @@ textarea:focus-visible {
 
 /* "Skip to content": hidden until a keyboard user presses Tab */
 .skip-link {
-  position: fixed;
-  top: -100px;
-  left: 8px;
-  z-index: 20;
-  padding: 10px 16px;
-  border-radius: var(--radius);
+  display: block;
+  height: 0;
+  overflow: hidden;
   background: #ffffff;
   font-weight: 600;
 }
 
 .skip-link:focus {
-  top: 4px;
+  height: auto;
+  padding: 10px 16px;
 }
 
 /* <main> is at least one screen tall (117px = header), so the footer does not

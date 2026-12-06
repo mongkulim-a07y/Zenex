@@ -132,7 +132,8 @@ The browser does the rest: Escape closes it and the Tab key stays inside.
 | `:root { --accent: #a16207; }` then `color: var(--accent);` | **CSS variables:** set a colour once, use it everywhere |
 | `position: sticky; top: -44px;` | The header stays when you scroll, but its 44px black bar scrolls away |
 | `position: fixed;` | Stays in the same place on the screen (popup, message) |
-| `position: absolute;` inside a `position: relative;` parent | Place an element on top of its parent (cart number on the icon) |
+| `grid-area: 1 / 1;` on two items | Both use the same cell, one on top of the other (cart number on the icon) |
+| `justify-self: end;` + `align-self: start;` | Push a grid item into the top-right corner of its cell (heart on a product picture) |
 | `object-fit: contain;` | Show the whole picture inside its box |
 | `linear-gradient(135deg, #000, #0b1f4d)` | A background that fades from one colour to another |
 | `grid-column: 1 / 3;` | An item that spans from grid line 1 to 3 (2 columns) |

@@ -13,9 +13,9 @@
   top: -44px;         /* the black bar scrolls away, the white bar stays */
   z-index: 10;
   /* The header is filled by JavaScript a moment after the page appears.
-     min-height keeps its space, and the background already draws the black
+     height keeps its space, and the background already draws the black
      top bar (44px), so the page does not jump or flash while it loads. */
-  min-height: 117px;
+  height: 117px;      /* fixed, so open menus hang over the page below */
   background: linear-gradient(var(--ink) 44px, #ffffff 44px);
   border-bottom: 1px solid var(--border);
 }
@@ -70,16 +70,17 @@
 /* White bar: logo, menu, icons */
 .header-inner {
   display: flex;
+  flex-wrap: wrap;    /* the open phone menu goes onto a second row */
   align-items: center;
-  gap: 8px;
+  column-gap: 8px;
   min-height: 72px;
-  position: relative;
 }
 
 .logo {
   display: flex;
   align-items: center;
   gap: 8px;
+  min-height: 72px;
   font-size: 22px;
   font-weight: 600;
   letter-spacing: -0.5px;
@@ -95,10 +96,9 @@
 /* Menu: on phones it is a panel that opens with the ☰ button */
 .nav {
   display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
+  order: 1;                       /* after the icons: on its own row */
+  flex-basis: calc(100% + 32px);  /* full width, past the side padding */
+  margin: 0 -16px;
   padding: 16px;
   background: #ffffff;
   border-bottom: 1px solid var(--border);
@@ -137,14 +137,18 @@
   display: none;
 }
 
+/* Icon and number share one grid cell, so the number sits on top */
 .icon-btn {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  display: grid;
+  grid-template: 44px / 44px;
   width: 44px;
   height: 44px;
   border-radius: 50%;
+  text-decoration: none;   /* no underline under the number */
+}
+
+.icon-btn > * {
+  grid-area: 1 / 1;
 }
 
 .icon-btn:hover {
@@ -152,14 +156,15 @@
 }
 
 .icon-btn img {
+  place-self: center;
   width: 22px;
 }
 
 /* Blue number on the cart icon */
 .cart-count {
-  position: absolute;
-  top: 4px;
-  right: 2px;
+  justify-self: end;
+  align-self: start;
+  margin: 4px 2px 0 0;
   min-width: 18px;
   height: 18px;
   padding: 0 4px;
@@ -173,9 +178,19 @@
 }
 
 /* Round account button */
+/* A column only as big as the avatar: the menu hangs out below it,
+   lined up with the right edge */
 .account {
-  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 40px;
+  height: 40px;
   margin-left: 4px;
+}
+
+.account > * {
+  flex-shrink: 0;
 }
 
 .avatar {
@@ -204,10 +219,8 @@
 /* Small menu under the avatar (hidden until clicked) */
 .account-menu {
   display: none;
-  position: absolute;
-  top: 48px;
-  right: 0;
   width: 220px;
+  margin-top: 8px;
   padding: 16px;
   background: #ffffff;
   border: 1px solid var(--border);
@@ -331,7 +344,7 @@
 .card {
   display: flex;
   flex-direction: column;
-  padding: 8px;          /* small on phones, 16px on bigger screens */
+  padding: 8px;          /* small on phones and tablets, 16px on desktop */
   border-radius: var(--radius);
   background: #ffffff;
 }
@@ -347,11 +360,29 @@
   text-decoration: none;
 }
 
+/* Picture, category pill and heart share one grid cell, so they overlap */
+.card-media {
+  display: grid;
+  grid-template-columns: 100%;
+  margin-bottom: 16px;
+}
+
+.card-media > * {
+  grid-area: 1 / 1;
+}
+
+/* Small white pill, top-left corner of the picture */
 .card-category {
-  min-height: 34px;      /* room for the heart button */
-  margin-bottom: 4px;
-  padding-right: 40px;
-  font-size: 12px;
+  z-index: 1;
+  justify-self: start;
+  align-self: start;
+  max-width: calc(100% - 48px);   /* never runs under the heart */
+  margin: 6px;
+  padding: 2px 6px;
+  border-radius: 20px;
+  background: #ffffff;
+  font-size: 11px;
+  line-height: 1.5;
   color: var(--grey);
 }
 
@@ -359,7 +390,6 @@
   width: 100%;
   height: 160px;
   object-fit: contain;   /* show the whole picture inside the box */
-  margin-bottom: 16px;
   border-radius: var(--radius);
   background: var(--light-bg);
 }
@@ -383,19 +413,12 @@
   padding: 8px 4px;
 }
 
-/* Heart (wishlist) button in the top-right corner of a card
+/* Heart (wishlist) button
    (added by Im Sopheakmongkul for the wishlist) */
-.card {
-  position: relative;
-}
-
 .wish-btn {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border: none;
   border-radius: 50%;
   background: #ffffff;
   font-size: 18px;
@@ -405,21 +428,30 @@
 }
 
 .wish-btn:hover {
-  color: var(--red);
-  border-color: var(--red);
+  color: var(--pink);
 }
 
+/* Saved: the circle turns pink */
 .wish-btn.saved {
-  color: var(--red);
+  background: var(--pink);
+  color: #ffffff;
+}
+
+/* On a card: top-right corner of the picture */
+.card-media .wish-btn {
+  z-index: 1;
+  justify-self: end;
+  align-self: start;
+  margin: 6px;
 }
 
 /* Bigger heart that sits in a row next to "Add to Cart" (product page).
    Use both classes: class="wish-btn wish-btn-large" */
 .wish-btn-large {
-  position: static;   /* not in the corner: stays in its place in the row */
   flex-shrink: 0;
   width: 48px;
   height: 48px;
+  border: 1px solid var(--border);
   font-size: 22px;
 }
 
@@ -476,11 +508,9 @@ textarea[aria-invalid="true"] {
   font-size: 13px;
 }
 
-/* Label that is read by screen readers but not shown on screen */
+/* Heading that is read by screen readers but takes no space on screen */
 .hidden-label {
-  position: absolute;
-  width: 1px;
-  height: 1px;
+  height: 0;
   overflow: hidden;
 }
 
@@ -590,10 +620,20 @@ textarea[aria-invalid="true"] {
   background: rgba(0, 0, 0, 0.6);
 }
 
+/* Open popup is a column, so the close button can sit on the right */
+.popup-box[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.popup-box > * {
+  flex-shrink: 0;
+}
+
 .popup-close {
-  position: absolute;
-  top: 12px;
-  right: 12px;
+  z-index: 1;
+  align-self: flex-end;
+  margin: -20px -20px -24px 0;
   width: 44px;
   height: 44px;
   border: none;
@@ -702,30 +742,21 @@ textarea[aria-invalid="true"] {
   }
 
   .header-icons .search-btn {
-    display: flex;
+    display: grid;
   }
 }
 
 @media (min-width: 768px) {
+  /* the side padding is 24px here (see .container) */
+  .nav {
+    flex-basis: calc(100% + 48px);
+    margin: 0 -24px;
+  }
+
   /* 4 product cards per row */
   .product-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .wish-btn {
-    top: 8px;
-    right: 8px;
-  }
-
-  /* the large heart on the product page is not in a corner */
-  .wish-btn-large {
-    top: auto;
-    right: auto;
   }
 
   .newsletter {
@@ -749,9 +780,19 @@ textarea[aria-invalid="true"] {
 }
 
 @media (min-width: 1024px) {
+  /* cards are wide enough for more breathing room */
+  .card {
+    padding: 16px;
+  }
+
+  .card-category,
+  .card-media .wish-btn {
+    margin: 8px;
+  }
+
   /* The header is taller on big screens (see .header above) */
   .header {
-    min-height: 133px;
+    height: 133px;
   }
 
   /* Top bar: 3 parts */
@@ -774,6 +815,7 @@ textarea[aria-invalid="true"] {
   }
 
   .header-inner {
+    flex-wrap: nowrap;
     gap: 16px;
   }
 
@@ -789,7 +831,9 @@ textarea[aria-invalid="true"] {
     display: flex;
     align-items: center;
     gap: 32px;
-    position: static;
+    order: 0;
+    flex-basis: auto;
+    margin: 0;
     padding: 0;
     border: none;
     margin-right: auto;
