@@ -1,7 +1,54 @@
 /* ==========================================================================
    Zenex: pages/shop.css (shop.html only)
    Owner: Bou Kolheng
-   Write mobile-first: base styles first, then @media (min-width: 768px)
-   and (min-width: 1024px) blocks at the bottom of this file.
-   Ideas: .shop-toolbar, .filters (use display: flex + gap for the .chip buttons), .results-status
+   Mobile-first: phone styles first, bigger screens at the bottom.
    ========================================================================== */
+
+.shop-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+/* Chips wrap onto a new line when there is no room */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.results-status {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--grey);
+}
+
+/* The empty message uses the whole width of the grid */
+.shop-empty {
+  grid-column: 1 / -1;
+}
+
+.shop-empty .btn {
+  margin-top: 16px;
+}
+
+
+/* ---------- Bigger screens ---------- */
+@media (min-width: 1024px) {
+  /* Search on the left, chips on the right */
+  .shop-toolbar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+
+  .shop-toolbar .form-group {
+    width: 320px;
+  }
+
+  .filters {
+    margin-bottom: 16px;
+  }
+}

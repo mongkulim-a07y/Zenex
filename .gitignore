@@ -8,6 +8,9 @@ desktop.ini
 .idea/
 *.swp
 
+# Project documents (proposal, design screenshots, notes)
+/docs/
+
 # Claude Code local settings
 .claude/settings.local.json
 

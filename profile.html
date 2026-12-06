@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>My Profile | Zenex</title>
+  <link rel="icon" href="assets/images/icons/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages/profile.css">
@@ -30,8 +31,8 @@
       <!-- Right: tabs -->
       <section>
         <div class="profile-tabs">
-          <button class="tab active" id="tab-info" onclick="showTab('info')">Personal info</button>
-          <button class="tab" id="tab-wishlist" onclick="showTab('wishlist')">Wishlist (<span id="tab-wish-count">0</span>)</button>
+          <button class="tab active" id="tab-info" onclick="showTab('info')" aria-pressed="true">Personal info</button>
+          <button class="tab" id="tab-wishlist" onclick="showTab('wishlist')" aria-pressed="false">Wishlist (<span id="tab-wish-count">0</span>)</button>
         </div>
 
         <!-- Tab 1: personal info -->
@@ -39,29 +40,32 @@
           <form id="profile-form" class="profile-form" onsubmit="submitProfile(event)" novalidate>
             <div class="form-group">
               <label for="profile-name">Full name</label>
-              <input type="text" id="profile-name">
+              <input type="text" id="profile-name" autocomplete="name">
+              <p class="form-error" id="profile-name-error"></p>
             </div>
             <div class="form-group">
               <label for="profile-email">Email</label>
-              <input type="email" id="profile-email" disabled>
-              <p class="form-note">Your email is your login, so it cannot be changed.</p>
+              <input type="email" id="profile-email" disabled aria-describedby="profile-email-help">
+              <p class="form-help" id="profile-email-help">Your email is your login, so it cannot be changed.</p>
             </div>
             <div class="form-group">
               <label for="profile-phone">Phone number (optional)</label>
-              <input type="tel" id="profile-phone" placeholder="012 345 678">
+              <input type="tel" id="profile-phone" autocomplete="tel" placeholder="012 345 678">
+              <p class="form-error" id="profile-phone-error"></p>
             </div>
             <div class="form-group">
               <label for="profile-address">Delivery address</label>
-              <textarea id="profile-address" rows="3" placeholder="House, street, city"></textarea>
-              <p class="form-note">Saved addresses are filled in for you at checkout.</p>
+              <textarea id="profile-address" rows="3" autocomplete="street-address" placeholder="House, street, city"
+                        data-help="profile-address-help" aria-describedby="profile-address-help"></textarea>
+              <p class="form-help" id="profile-address-help">Saved addresses are filled in for you at checkout.</p>
             </div>
-            <p class="form-error" id="profile-error"></p>
             <button type="submit" class="btn btn-primary">Save changes</button>
           </form>
         </div>
 
         <!-- Tab 2: wishlist -->
         <div id="wishlist-panel" class="fade-in" style="display: none;">
+          <h2 class="hidden-label">Saved products</h2>
           <div class="product-grid" id="wish-grid"></div>
         </div>
       </section>

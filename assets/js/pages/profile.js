@@ -15,9 +15,9 @@ function showProfileCard() {
   const wishCount = getWishlist().length;
 
   document.getElementById("profile-card").innerHTML = `
-    <div class="profile-avatar">${user.name.charAt(0).toUpperCase()}</div>
-    <h2 class="profile-name">${user.name}</h2>
-    <p class="profile-email">${user.email}</p>
+    <div class="profile-avatar">${escapeHTML(user.name.charAt(0).toUpperCase())}</div>
+    <h2 class="profile-name">${escapeHTML(user.name)}</h2>
+    <p class="profile-email">${escapeHTML(user.email)}</p>
 
     <div class="profile-stats">
       <a href="history.html">
@@ -50,12 +50,16 @@ function showTab(tabName) {
     wishPanel.style.display = "block";
     wishTab.classList.add("active");
     infoTab.classList.remove("active");
+    wishTab.setAttribute("aria-pressed", "true");
+    infoTab.setAttribute("aria-pressed", "false");
     showWishlist();
   } else {
     infoPanel.style.display = "block";
     wishPanel.style.display = "none";
     infoTab.classList.add("active");
     wishTab.classList.remove("active");
+    infoTab.setAttribute("aria-pressed", "true");
+    wishTab.setAttribute("aria-pressed", "false");
   }
 }
 
@@ -78,15 +82,21 @@ function submitProfile(event) {
   const name = document.getElementById("profile-name").value;
   const phone = document.getElementById("profile-phone").value;
   const address = document.getElementById("profile-address").value;
-  const errorBox = document.getElementById("profile-error");
 
-  const error = updateProfile(name, phone, address); // from store.js
-  if (error !== "") {
-    errorBox.textContent = error;
+  const ok = checkFields([
+    ["profile-name", name.trim() !== "" ? "" : "Please enter your name."],
+    ["profile-phone", isValidPhone(phone.trim()) ? "" : "Please enter a valid phone number, e.g. 012 345 678."]
+  ]);
+  if (!ok) {
     return;
   }
 
-  errorBox.textContent = "";
+  const error = updateProfile(name, phone, address); // from store.js
+  if (error !== "") {
+    showMessage(error); // e.g. "Please log in again."
+    return;
+  }
+
   showHeader("profile"); // the name may have changed (avatar letter)
   showProfileCard();
   fillProfileForm();

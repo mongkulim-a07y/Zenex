@@ -9,20 +9,20 @@
 /* ============ 1. HEADER ============ */
 
 .header {
-  position: sticky;   /* the header stays at the top when you scroll */
-  top: 0;
+  position: sticky;
+  top: -44px;         /* the black bar scrolls away, the white bar stays */
   z-index: 10;
   /* The header is filled by JavaScript a moment after the page appears.
      min-height keeps its space, and the background already draws the black
      top bar (44px), so the page does not jump or flash while it loads. */
   min-height: 117px;
-  background: linear-gradient(var(--black) 44px, #ffffff 44px);
+  background: linear-gradient(var(--ink) 44px, #ffffff 44px);
   border-bottom: 1px solid var(--border);
 }
 
 /* Thin black bar at the very top */
 .topbar {
-  background: var(--black);
+  background: var(--ink);
   color: #ffffff;
   font-size: 12px;
 }
@@ -37,7 +37,7 @@
 }
 
 .topbar .grey {
-  color: #a2a6b0;
+  color: #a8a29e;
 }
 
 .topbar a {
@@ -71,7 +71,7 @@
 .header-inner {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 8px;
   min-height: 72px;
   position: relative;
 }
@@ -81,14 +81,15 @@
   align-items: center;
   gap: 8px;
   font-size: 22px;
-  font-weight: 700;
-  color: var(--black);
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  color: var(--ink);
   text-decoration: none;
   margin-right: auto;   /* pushes everything else to the right */
 }
 
 .logo img {
-  width: 34px;
+  width: 32px;
 }
 
 /* Menu: on phones it is a panel that opens with the ☰ button */
@@ -110,7 +111,7 @@
 .nav-link {
   display: block;
   padding: 10px 0;
-  color: var(--black);
+  color: var(--ink);
   text-decoration: none;
   font-size: 14px;
   font-weight: 500;
@@ -118,7 +119,7 @@
 
 .nav-link:hover,
 .nav-link.active {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .nav .btn-pill {
@@ -129,7 +130,11 @@
 .header-icons {
   display: flex;
   align-items: center;
-  gap: 4px;
+}
+
+/* On small phones "Search" is in the ☰ menu instead (no room for the icon) */
+.header-icons .search-btn {
+  display: none;
 }
 
 .icon-btn {
@@ -159,7 +164,7 @@
   height: 18px;
   padding: 0 4px;
   border-radius: 9px;
-  background: var(--blue);
+  background: var(--accent);
   color: #ffffff;
   font-size: 11px;
   font-weight: 700;
@@ -170,7 +175,7 @@
 /* Round account button */
 .account {
   position: relative;
-  margin-left: 8px;
+  margin-left: 4px;
 }
 
 .avatar {
@@ -181,7 +186,7 @@
   height: 40px;
   border: none;
   border-radius: 50%;
-  background: #dfe6f7;
+  background: var(--border);
   cursor: pointer;
 }
 
@@ -191,7 +196,7 @@
 }
 
 .avatar-user {
-  background: var(--blue);
+  background: var(--primary);
   color: #ffffff;
   font-weight: 600;
 }
@@ -206,8 +211,8 @@
   padding: 16px;
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
 }
 
 .account-name {
@@ -230,14 +235,14 @@
   border: none;
   background: none;
   text-align: left;
-  color: var(--black);
+  color: var(--ink);
   text-decoration: none;
   cursor: pointer;
 }
 
 .account-menu a:hover,
 .account-menu button:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 /* ☰ button (phones only) */
@@ -256,39 +261,39 @@
 .btn {
   display: inline-block;
   padding: 10px 28px;
-  border: 2px solid transparent;
-  border-radius: 50px;   /* pill shape */
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 500;
   text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
 .btn-primary {
-  background: var(--blue);
+  background: var(--primary);
   color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: var(--blue-dark);
+  background: var(--primary-hover);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--blue);
-  border-color: var(--blue);
+  color: var(--primary);
+  border-color: var(--primary);
 }
 
 .btn-outline:hover {
-  background: var(--blue);
+  background: var(--primary);
   color: #ffffff;
 }
 
 .btn-white {
   background: #ffffff;
-  color: var(--black);
-  border-radius: 6px;
+  color: var(--ink);
+  border-radius: var(--radius);
   text-transform: uppercase;
 }
 
@@ -299,16 +304,17 @@
 /* Filter buttons on the shop page */
 .chip {
   padding: 8px 20px;
-  border: 1px solid var(--border);
-  border-radius: 50px;
+  min-height: 44px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
   background: #ffffff;
   font-weight: 500;
   cursor: pointer;
 }
 
 .chip.active {
-  background: var(--blue);
-  border-color: var(--blue);
+  background: var(--primary);
+  border-color: var(--primary);
   color: #ffffff;
 }
 
@@ -325,25 +331,28 @@
 .card {
   display: flex;
   flex-direction: column;
-  padding: 16px;
-  border-radius: 8px;
+  padding: 8px;          /* small on phones, 16px on bigger screens */
+  border-radius: var(--radius);
   background: #ffffff;
 }
 
+/* A thin line instead of a shadow */
 .card:hover {
-  box-shadow: 0 12px 40px rgba(0, 20, 80, 0.16);
+  outline: 1px solid var(--border);
 }
 
 .card-link {
   flex: 1;   /* takes the free space, so all buttons line up at the bottom */
-  color: var(--black);
+  color: var(--ink);
   text-decoration: none;
 }
 
 .card-category {
-  margin-bottom: 8px;
-  font-size: 11px;
-  color: var(--green);
+  min-height: 34px;      /* room for the heart button */
+  margin-bottom: 4px;
+  padding-right: 40px;
+  font-size: 12px;
+  color: var(--grey);
 }
 
 .card-img {
@@ -351,7 +360,7 @@
   height: 160px;
   object-fit: contain;   /* show the whole picture inside the box */
   margin-bottom: 16px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   background: var(--light-bg);
 }
 
@@ -360,7 +369,7 @@
 }
 
 .card-link:hover .card-title {
-  color: var(--blue);
+  color: var(--accent);
 }
 
 .card-price {
@@ -370,7 +379,8 @@
 }
 
 .card .btn {
-  padding: 8px 12px;
+  min-height: 44px;
+  padding: 8px 4px;
 }
 
 /* Heart (wishlist) button in the top-right corner of a card
@@ -381,10 +391,10 @@
 
 .wish-btn {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  width: 36px;
-  height: 36px;
+  top: 4px;
+  right: 4px;
+  width: 44px;
+  height: 44px;
   border: 1px solid var(--border);
   border-radius: 50%;
   background: #ffffff;
@@ -432,8 +442,14 @@ input,
 textarea {
   width: 100%;
   padding: 10px 14px;
-  border: 1px solid #a2a6b0;
-  border-radius: 6px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+  font-size: 16px;   /* under 16px, iPhones zoom in when you tap a field */
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--red);
 }
 
 .form-error {
@@ -442,11 +458,21 @@ textarea {
   color: var(--red);
 }
 
+.form-error:empty {
+  display: none;
+}
+
+/* Small grey hint under a field */
+.form-help {
+  font-size: 13px;
+  color: var(--grey);
+}
+
 .form-note {
   margin-bottom: 16px;
   padding: 8px 12px;
   background: var(--light-bg);
-  border-left: 4px solid var(--blue);
+  border-left: 4px solid var(--accent);
   font-size: 13px;
 }
 
@@ -461,10 +487,16 @@ textarea {
 
 /* ============ 5. FOOTER ============ */
 
+/* Before showFooter() fills it, an empty footer would show as a black bar */
+.footer:empty {
+  display: none;
+}
+
 .footer {
   padding: 48px 0 24px;
-  background: var(--black);
-  color: #ffffff;
+  border-top: 1px solid var(--border);
+  background: var(--light-bg);
+  color: var(--ink);
   font-size: 13px;
 }
 
@@ -481,7 +513,7 @@ textarea {
 }
 
 .newsletter p {
-  color: #c9ccd4;
+  color: var(--grey);
 }
 
 .newsletter-form {
@@ -493,38 +525,37 @@ textarea {
 .newsletter-form input {
   flex: 1;
   min-width: 200px;
-  background: transparent;
-  border-color: #ffffff;
-  color: #ffffff;
+  background: #ffffff;
+  border-color: var(--control-border);
+  color: var(--ink);
 }
 
 .newsletter-form .form-error {
   width: 100%;
-  color: #ff9e9e;
+  color: var(--red);
 }
 
+/* The line is on an inner box, so it is as wide as the text */
 .footer-columns {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
   padding-top: 32px;
   padding-bottom: 32px;
-  border-top: 1px solid #333333;
+  border-top: 1px solid var(--border);
 }
 
 .footer-title {
   margin-bottom: 12px;
   font-size: 14px;
   font-weight: 600;
-  color: #a2a6b0;
-}
-
-.footer-links li {
-  margin-bottom: 8px;
+  color: var(--grey);
 }
 
 .footer-links a {
-  color: #ffffff;
+  display: inline-block;
+  padding: 10px 0;   /* bigger area to tap */
+  color: var(--ink);
   text-decoration: none;
 }
 
@@ -534,43 +565,37 @@ textarea {
 
 .footer-bottom {
   padding-top: 24px;
-  border-top: 1px solid #333333;
-  color: #a2a6b0;
+  border-top: 1px solid var(--border);
+  color: var(--grey);
 }
 
 
 /* ============ 6. LOGIN POPUP ============ */
 
-/* Dark background covering the whole screen (hidden until opened) */
-.popup {
-  display: none;
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 100;
-  justify-content: center;
-  align-items: center;
-  background: rgba(0, 0, 0, 0.6);
-}
-
-/* The white box in the middle */
+/* A <dialog>: the browser centres it, keeps the Tab key inside it
+   and closes it with Escape */
 .popup-box {
-  position: relative;
   width: 90%;
   max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;   /* scroll inside the box on short screens */
   padding: 32px;
-  border-radius: 8px;
+  border: none;
+  border-radius: var(--radius);
   background: #ffffff;
+}
+
+/* Dark background behind the box */
+.popup-box::backdrop {
+  background: rgba(0, 0, 0, 0.6);
 }
 
 .popup-close {
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: none;
   background: none;
   font-size: 28px;
@@ -585,6 +610,7 @@ textarea {
 }
 
 .tab {
+  min-height: 44px;
   padding: 8px 0;
   border: none;
   border-bottom: 2px solid transparent;
@@ -596,12 +622,12 @@ textarea {
 }
 
 .tab:hover {
-  color: var(--black);
+  color: var(--ink);
 }
 
 .tab.active {
-  color: var(--black);
-  border-bottom-color: var(--blue);
+  color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 /* Tab panels fade in and slide up a little when they appear.
@@ -646,27 +672,60 @@ textarea {
 /* ============ 7. MESSAGE (TOAST) ============ */
 
 .toast {
-  display: none;
   position: fixed;
   bottom: 24px;
   left: 50%;
   transform: translateX(-50%);   /* moves it back by half its width = centered */
   z-index: 200;
   padding: 10px 24px;
-  border-radius: 50px;
-  background: var(--black);
+  border-radius: var(--radius);
+  background: var(--ink);
   color: #ffffff;
   font-size: 14px;
+  width: max-content;
+  max-width: 90%;
+}
+
+/* No text = nothing to see. The box stays on the page so that
+   screen readers notice when a message is put into it. */
+.toast:empty {
+  padding: 0;
+  background: none;
 }
 
 
 /* ============ 8. BIGGER SCREENS ============ */
+
+@media (min-width: 480px) {
+  .header-icons {
+    gap: 8px;      /* more room between the icons (no space for it on phones) */
+  }
+
+  .header-icons .search-btn {
+    display: flex;
+  }
+}
 
 @media (min-width: 768px) {
   /* 4 product cards per row */
   .product-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .wish-btn {
+    top: 8px;
+    right: 8px;
+  }
+
+  /* the large heart on the product page is not in a corner */
+  .wish-btn-large {
+    top: auto;
+    right: auto;
   }
 
   .newsletter {
@@ -712,6 +771,14 @@ textarea {
   .menu-btn,
   .mobile-only {
     display: none;
+  }
+
+  .header-inner {
+    gap: 16px;
+  }
+
+  .header-icons {
+    gap: 16px;
   }
 
   .logo {

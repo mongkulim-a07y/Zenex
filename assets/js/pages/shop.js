@@ -2,41 +2,90 @@
 
 // Read the category from the address, e.g. shop.html?cat=fashion -> "fashion"
 // (if there is no ?cat= it is null, which means "All")
-const startCategory = new URLSearchParams(window.location.search).get("cat");
+const shopParams = new URLSearchParams(window.location.search);
+const startCategory = shopParams.get("cat");
 
-if (startCategory) {
-  showHeader(startCategory);
-} else {
-  showHeader("shop");
+// An unknown category in the address also means "All"
+let selectedCategory = "all";
+if (CATEGORIES.find((category) => category.id === startCategory)) {
+  selectedCategory = startCategory;
 }
+let searchText = "";
+
+showHeader(selectedCategory === "all" ? "shop" : selectedCategory);
 showFooter();
 
-/* TODO (Bou Kolheng):
 
-   1. Make two variables to remember the filters:
-        let selectedCategory = startCategory || "all";
-        let searchText = "";
+// Show the products that match the category and the search text
+function showProducts() {
+  let html = "";
+  let count = 0;
 
-   2. Write a function showProducts():
-        - get the grid:   const grid = document.getElementById("product-grid");
-        - loop over PRODUCTS with for...of
-        - keep a product only if:
-            (selectedCategory === "all" || product.category === selectedCategory)
-            AND product.title.toLowerCase().includes(searchText)
-        - add each kept product:  html += createProductCard(product);
-        - put the html in the grid:  grid.innerHTML = html;
-        - if no product was kept, show:  <p class="empty-box">No products found.</p>
-        - show how many were found in #results-status, e.g. "Showing 4 products"
+  for (const product of PRODUCTS) {
+    const rightCategory = selectedCategory === "all" || product.category === selectedCategory;
+    if (rightCategory && product.title.toLowerCase().includes(searchText)) {
+      html += createProductCard(product);
+      count = count + 1;
+    }
+  }
 
-   3. Filter buttons: in shop.html, give each button an onclick:
-        <button class="chip active" onclick="chooseCategory('all')">All</button>
-        <button class="chip" onclick="chooseCategory('electronics')">Electronics</button> ...
-      Write chooseCategory(category): set selectedCategory, move the "active"
-      class to the clicked button, and call showProducts().
+  if (count === 0) {
+    html = `
+      <div class="empty-box shop-empty">
+        <p>No products found.</p>
+        <button class="btn btn-primary" onclick="clearFilters()">Show all products</button>
+      </div>`;
+  }
+  document.getElementById("product-grid").innerHTML = html;
 
-   4. Live search: in shop.html, give the search box  oninput="searchProducts()"
-      Write searchProducts(): read document.getElementById("search").value,
-      save it in searchText (in lower case), and call showProducts().
+  const word = count === 1 ? "product" : "products";
+  document.getElementById("results-status").textContent = `Showing ${count} ${word}`;
+}
 
-   5. At the end of this file, call showProducts() once so products appear.
-*/
+// Highlight the chip of the chosen category
+function markChip() {
+  for (const chip of document.querySelectorAll(".chip")) {
+    const isChosen = chip.id === "chip-" + selectedCategory;
+    chip.classList.toggle("active", isChosen);
+    chip.setAttribute("aria-pressed", isChosen);
+  }
+}
+
+function chooseCategory(category) {
+  selectedCategory = category;
+
+  // Keep the address and the menu in step, so the page can be shared or reloaded
+  if (category === "all") {
+    history.replaceState(null, "", "shop.html");
+    showHeader("shop");
+  } else {
+    history.replaceState(null, "", "shop.html?cat=" + category);
+    showHeader(category);
+  }
+
+  markChip();
+  showProducts();
+}
+
+// Runs every time the user types in the search box
+function searchProducts() {
+  searchText = document.getElementById("search").value.trim().toLowerCase();
+  showProducts();
+}
+
+// "Show all products" button in the empty message
+function clearFilters() {
+  document.getElementById("search").value = "";
+  searchText = "";
+  chooseCategory("all");
+  document.getElementById("search").focus();
+}
+
+
+markChip();
+showProducts();
+
+// The search icon in the header opens shop.html?focus=search
+if (shopParams.get("focus") === "search") {
+  document.getElementById("search").focus();
+}

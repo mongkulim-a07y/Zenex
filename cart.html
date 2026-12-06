@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cart &amp; Checkout | Zenex</title>
+  <link rel="icon" href="assets/images/icons/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages/cart.css">
@@ -15,6 +16,9 @@
   <main class="container page">
     <h1 class="page-title">Your cart</h1>
 
+    <!-- cart.js shows "... removed. Undo" here -->
+    <div id="cart-undo" role="status"></div>
+
     <!-- cart.js puts the cart rows (or "Your cart is empty") here -->
     <section class="section" id="cart-items"></section>
 
@@ -23,21 +27,21 @@
 
     <!-- Hidden until the user is logged in and clicks Checkout -->
     <section class="section" id="checkout-section" style="display: none;">
-      <h2>Checkout</h2>
+      <h2 id="checkout-title" tabindex="-1">Checkout</h2>
       <form id="checkout-form" onsubmit="submitCheckout(event)" novalidate>
         <div class="form-group">
           <label for="checkout-name">Full name</label>
-          <input type="text" id="checkout-name">
+          <input type="text" id="checkout-name" autocomplete="name">
           <p class="form-error" id="checkout-name-error"></p>
         </div>
         <div class="form-group">
           <label for="checkout-email">Email</label>
-          <input type="email" id="checkout-email">
+          <input type="email" id="checkout-email" autocomplete="email">
           <p class="form-error" id="checkout-email-error"></p>
         </div>
         <div class="form-group">
           <label for="checkout-address">Delivery address</label>
-          <textarea id="checkout-address" rows="3"></textarea>
+          <textarea id="checkout-address" rows="3" autocomplete="street-address"></textarea>
           <p class="form-error" id="checkout-address-error"></p>
         </div>
         <button type="submit" class="btn btn-primary">Place order</button>

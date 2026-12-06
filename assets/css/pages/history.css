@@ -19,7 +19,7 @@
   margin-bottom: 16px;
   padding: 20px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
 }
 
 .order-head {
@@ -32,8 +32,9 @@
 }
 
 .order-id {
+  font-size: 15px;
   font-weight: 600;
-  color: var(--blue);
+  color: var(--primary);
 }
 
 .order-date {
@@ -62,6 +63,7 @@
 }
 
 .order-address {
+  overflow-wrap: anywhere;   /* very long words wrap instead of overflowing */
   font-size: 13px;
   color: var(--grey);
 }

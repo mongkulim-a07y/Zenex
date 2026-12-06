@@ -10,30 +10,33 @@
   align-items: center;
   margin: 16px 0 48px;
   padding: 32px 24px;
-  border-radius: 8px;
-  background: linear-gradient(135deg, #000000, #0b1f4d);  /* black to dark blue */
-  color: #ffffff;
+  border-radius: var(--radius);
+  background: var(--light-bg);
+  color: var(--ink);
 }
 
 .hero-tag {
   display: inline-block;
   margin-bottom: 16px;
-  padding: 2px 8px;
-  border: 1px solid #ffffff;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--accent);
   font-size: 12px;
+  color: var(--accent);
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 .hero-title {
+  text-wrap: balance;   /* lines of similar length */
   margin-bottom: 8px;
   font-size: 30px;
-  text-transform: uppercase;
+  font-weight: 600;
+  line-height: 1.25;
 }
 
 .hero-text {
   margin-bottom: 24px;
-  color: #d6d9e0;
+  color: var(--grey);
 }
 
 /* 2 x 2 pictures (hidden on phones) */
@@ -45,7 +48,7 @@
 
 .hero-images img {
   width: 100%;
-  border-radius: 6px;
+  border-radius: var(--radius);
 }
 
 
@@ -59,7 +62,7 @@
 }
 
 .info-strip strong {
-  color: var(--blue);
+  color: var(--ink);
 }
 
 
@@ -80,21 +83,29 @@
   align-items: center;
   gap: 12px;
   min-height: 160px;
-  border-radius: 8px;
-  color: #ffffff;
+  border-radius: var(--radius);
+  color: var(--ink);
   text-align: center;
 }
 
 .category-tile a {
-  color: #ffffff;
+  color: var(--ink);
   font-size: 13px;
 }
 
-/* One dark colour per category */
-.tile-electronics { background: linear-gradient(160deg, #0b2a6b, #000000); }
-.tile-fashion     { background: linear-gradient(160deg, #6b0b2c, #000000); }
-.tile-home        { background: linear-gradient(160deg, #0b5b3a, #000000); }
-.tile-accessories { background: linear-gradient(160deg, #6b430b, #000000); }
+/* Phones: only 2 products per category, so the page is not so long.
+   "See all products" shows the rest. */
+@media (max-width: 767px) {
+  .category-block .card:nth-of-type(n+3) {
+    display: none;
+  }
+}
+
+/* One soft tone per category */
+.tile-electronics { background: #e9e8e6; }
+.tile-fashion     { background: #f0e8e4; }
+.tile-home        { background: #e9ebe3; }
+.tile-accessories { background: #f2ebdd; }
 
 
 /* ---------- Features (3 blue icons) ---------- */
@@ -114,9 +125,7 @@
   height: 64px;
   margin: 0 auto 16px;
   border-radius: 50%;
-  background: var(--blue);
-  border: 6px solid #ffffff;
-  outline: 1px solid var(--blue);
+  background: var(--light-bg);
 }
 
 .feature-icon img {

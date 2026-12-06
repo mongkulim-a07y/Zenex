@@ -39,8 +39,6 @@ Zenex/
 | Kna Seva | `css/base.css`, `css/components.css`, `index.html` + `pages/home.js` + `pages/home.css`, responsive + accessibility pass |
 | Bou Kolheng | `js/core/data.js` + `images/products/`, `shop.html` + `pages/shop.js` + `pages/shop.css`, `product.html` + `pages/product.js` + `pages/product.css` |
 
-Each unfinished page script starts with a **TODO** list of the steps it needs.
-
 ## Shared rules (do not change without telling the team)
 **Every page loads, in this order:**
 ```html
@@ -66,14 +64,16 @@ All scripts share the same variables, so two files must not create the same name
 - Wishlist: `getWishlist()` (array of ids), `isInWishlist(id)`, `toggleWishlist(id)` (returns `true` if added), `getWishlistProducts()`
 - Accounts: `signUp(name, email, password)` and `login(email, password)` return an error message, or `""` if OK. Also `logout()`, `getCurrentUser()` (the user object `{ name, email, phone, address }`, or `null`), `updateProfile(name, phone, address)` (error message or `""`).
 - Orders: `placeOrder(name, email, address)` saves the order, empties the cart and returns the order. `getOrders(email)` returns that user's orders, newest first.
-- `isValidEmail(email)`
+- `isValidEmail(email)`, `isValidPhone(phone)`
 
-**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text, includes the ♡ wishlist button), `handleAddToCart(id)`, `handleWishlist(id, button)`, `formatPrice(price)`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
+**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text, includes the ♡ wishlist button), `handleAddToCart(id)`, `handleWishlist(id, button)`, `createWishButton(product)`, `formatPrice(price)`, `formatDate(order)`, `escapeHTML(text)` (use it on anything the user typed), `setFieldError(inputId, message)`, `checkFields([[inputId, message], ...])`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
 
-**CSS classes:** `.container`, `.page`, `.page-title`, `.section`, `.section-head`, `.btn` + `.btn-primary` / `.btn-outline` / `.btn-white` / `.btn-full`, `.chip` (+ `.active`), `.product-grid`, `.card`, `.form-group`, `.form-error`, `.empty-box`.
+**CSS classes:** `.container`, `.page`, `.page-title`, `.section`, `.section-head`, `.btn` + `.btn-primary` / `.btn-outline` / `.btn-white` / `.btn-full`, `.chip` (+ `.active`), `.product-grid`, `.card`, `.form-group`, `.form-error`, `.form-help`, `.hidden-label`, `.empty-box`.
+
+**Forms:** give every input a `<p class="form-error" id="INPUTID-error">` and check it with `checkFields()`.
 Put page-specific styles in that page's file in `assets/css/pages/`.
 
-**Design:** based on the *eCommerce Template – Tech Store* (Figma Community, screenshots in `docs/design/`). Font: Poppins, saved in `assets/fonts/` and loaded by `@font-face` in `base.css` (works offline, no Google Fonts link needed in the HTML). Main colour `#0156FF`, black top bar and footer. The header switches to the ☰ menu below 1024 px.
+**Design:** based on the *eCommerce Template – Tech Store* (Figma Community, screenshots in `docs/design/`). Font: Poppins, saved in `assets/fonts/` and loaded by `@font-face` in `base.css` (works offline, no Google Fonts link needed in the HTML). Our colours are a minimal theme of our own: near-black `#1C1917`, stone greys and one gold accent `#A16207` (see `:root` in `base.css`), with a dark top bar and a light footer. The header switches to the ☰ menu below 1024 px.
 
 ## localStorage keys
 `zenex_cart`, `zenex_wishlist`, `zenex_users`, `zenex_session`, `zenex_orders`. To reset everything, open DevTools → Application → Local Storage and clear them.

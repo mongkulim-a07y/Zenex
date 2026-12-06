@@ -107,11 +107,30 @@ Used after login or logout, so the page shows the new state.
 
 ---
 
+## 9. The login popup: `<dialog>`
+```js
+dialog.showModal(); // open on top of the page
+dialog.close();     // close
+```
+The browser does the rest: Escape closes it and the Tab key stays inside.
+
+## 10. Helping screen readers: `aria-` attributes
+| Attribute | Meaning |
+|---|---|
+| `aria-label="Close"` | A name for a button that only has a symbol |
+| `aria-pressed="true"` | This on/off button is on |
+| `aria-expanded="true"` | The menu this button controls is open |
+| `aria-current="page"` | This link is the page you are on |
+| `aria-invalid` + `aria-describedby` | This field is wrong, and this is the error text |
+| `role="status"` | Read new text in this box out loud |
+
+---
+
 ## CSS: a few new things
 | CSS | Meaning |
 |---|---|
-| `:root { --blue: #0156ff; }` then `color: var(--blue);` | **CSS variables:** set a colour once, use it everywhere |
-| `position: sticky; top: 0;` | The header stays at the top when you scroll |
+| `:root { --accent: #a16207; }` then `color: var(--accent);` | **CSS variables:** set a colour once, use it everywhere |
+| `position: sticky; top: -44px;` | The header stays when you scroll, but its 44px black bar scrolls away |
 | `position: fixed;` | Stays in the same place on the screen (popup, message) |
 | `position: absolute;` inside a `position: relative;` parent | Place an element on top of its parent (cart number on the icon) |
 | `object-fit: contain;` | Show the whole picture inside its box |

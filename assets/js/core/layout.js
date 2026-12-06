@@ -8,6 +8,11 @@
 
    Functions you can use on any page:
      formatPrice(12.5)            -> "$12.50"
+     formatDate(order)            -> "6 Dec 2026, 14:30"
+     escapeHTML(text)             -> use on anything the user typed
+     setFieldError(id, message)   -> error under one form field
+     checkFields(list)            -> check several fields at once
+     createWishButton(product)    -> HTML text of the heart button
      createProductCard(product)   -> HTML text of one product card
      handleAddToCart(id)          -> adds 1 item and shows a message
      handleWishlist(id, button)   -> heart button: add to / remove from wishlist
@@ -23,6 +28,60 @@ function formatPrice(price) {
   return "$" + price.toFixed(2);
 }
 
+// The order ID is "ZX-" + the time it was made, so we read the date from it
+function formatDate(order) {
+  const time = new Date(Number(order.orderId.slice(3)));
+  return time.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
+}
+
+// Turn < > & " into harmless text, so a name like "<b>" is shown as typed
+function escapeHTML(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+
+/* --------------------------- FORM ERRORS --------------------------- */
+
+// Show (or clear, with "") the error of one field.
+// The field needs a <p class="form-error" id="FIELDID-error"> under it.
+// aria-invalid and aria-describedby let screen readers hear the error.
+function setFieldError(inputId, message) {
+  const input = document.getElementById(inputId);
+  const errorId = inputId + "-error";
+  document.getElementById(errorId).textContent = message;
+
+  // data-help="..." is the id of a grey hint that belongs to the field
+  let described = input.dataset.help || "";
+  if (message !== "") {
+    input.setAttribute("aria-invalid", "true");
+    described = errorId + " " + described;
+  } else {
+    input.removeAttribute("aria-invalid");
+  }
+  input.setAttribute("aria-describedby", described.trim());
+}
+
+// checks is a list of [inputId, message], message "" means the field is OK.
+// Shows every error, moves to the first wrong field, returns true if all OK.
+function checkFields(checks) {
+  let firstWrong = null;
+  for (const [inputId, message] of checks) {
+    setFieldError(inputId, message);
+    if (message !== "" && firstWrong === null) {
+      firstWrong = inputId;
+    }
+  }
+  if (firstWrong !== null) {
+    document.getElementById(firstWrong).focus();
+    return false;
+  }
+  return true;
+}
+
 
 /* ----------------------------- HEADER ----------------------------- */
 
@@ -36,35 +95,44 @@ function showHeader(activePage) {
   const user = getCurrentUser();
 
   // Menu links: Home (mobile only), the 4 categories, Orders
-  let links = `<li class="mobile-only"><a href="index.html" class="nav-link">Home</a></li>`;
+  let links = `
+    <li class="mobile-only"><a href="index.html" class="nav-link">Home</a></li>
+    <li class="mobile-only"><a href="shop.html?focus=search" class="nav-link">Search</a></li>`;
   for (const category of CATEGORIES) {
     let activeClass = "";
+    let current = "";
     if (category.id === activePage) {
       activeClass = " active";
+      current = ` aria-current="page"`;
     }
-    links += `<li><a href="shop.html?cat=${category.id}" class="nav-link${activeClass}">${category.label}</a></li>`;
+    links += `<li><a href="shop.html?cat=${category.id}" class="nav-link${activeClass}"${current}>${category.label}</a></li>`;
   }
   let ordersClass = "";
+  let ordersCurrent = "";
   if (activePage === "history") {
     ordersClass = " active";
+    ordersCurrent = ` aria-current="page"`;
   }
-  links += `<li><a href="history.html" class="nav-link${ordersClass}">Orders</a></li>`;
+  links += `<li><a href="history.html" class="nav-link${ordersClass}"${ordersCurrent}>Orders</a></li>`;
 
   // "All Products" pill is filled blue on the shop page
   let pillClass = "btn btn-outline btn-pill";
+  let pillCurrent = "";
   if (activePage === "shop") {
     pillClass = "btn btn-primary btn-pill";
+    pillCurrent = ` aria-current="page"`;
   }
 
   // Account: guest -> person icon, logged in -> first letter + small menu
   let account = "";
   if (user) {
-    const letter = user.name.charAt(0).toUpperCase();
+    const letter = escapeHTML(user.name.charAt(0).toUpperCase());
     account = `
-      <button class="avatar avatar-user" onclick="toggleAccountMenu()" aria-label="Account menu">${letter}</button>
+      <button class="avatar avatar-user" id="account-btn" onclick="toggleAccountMenu()"
+              aria-label="Account menu" aria-expanded="false" aria-controls="account-menu">${letter}</button>
       <div class="account-menu" id="account-menu">
-        <p class="account-name">${user.name}</p>
-        <p class="account-email">${user.email}</p>
+        <p class="account-name">${escapeHTML(user.name)}</p>
+        <p class="account-email">${escapeHTML(user.email)}</p>
         <a href="profile.html">My profile</a>
         <a href="profile.html?tab=wishlist">Wishlist</a>
         <a href="history.html">Purchase history</a>
@@ -77,11 +145,17 @@ function showHeader(activePage) {
       </button>`;
   }
 
+  // "Skip to content" jumps to <main>
+  const main = document.querySelector("main");
+  main.id = "main";
+  main.tabIndex = -1;
+
   document.getElementById("site-header").innerHTML = `
+    <a href="#main" class="skip-link">Skip to content</a>
     <div class="topbar">
       <div class="container topbar-inner">
         <div class="topbar-side">
-          <p><span class="grey">Open online:</span> <strong>24 hours, 7 days</strong> ▾</p>
+          <p><span class="grey">Open online:</span> <strong>24 hours, 7 days</strong></p>
         </div>
         <p>
           <span class="grey">Browse freely, log in only when you check out.</span>
@@ -102,11 +176,11 @@ function showHeader(activePage) {
 
       <nav class="nav" id="nav">
         <ul class="nav-links">${links}</ul>
-        <a href="shop.html" class="${pillClass}">All Products</a>
+        <a href="shop.html" class="${pillClass}"${pillCurrent}>All Products</a>
       </nav>
 
       <div class="header-icons">
-        <a href="shop.html" class="icon-btn"><img src="assets/images/icons/search.svg" alt="Search"></a>
+        <a href="shop.html?focus=search" class="icon-btn search-btn"><img src="assets/images/icons/search.svg" alt="Search"></a>
         <a href="profile.html?tab=wishlist" class="icon-btn">
           <img src="assets/images/icons/heart.svg" alt="Wishlist">
           <span class="cart-count" id="wish-count">0</span>
@@ -116,7 +190,8 @@ function showHeader(activePage) {
           <span class="cart-count" id="cart-count">0</span>
         </a>
         <div class="account">${account}</div>
-        <button class="menu-btn" onclick="toggleMenu()" aria-label="Menu">☰</button>
+        <button class="menu-btn" id="menu-btn" onclick="toggleMenu()"
+                aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button>
       </div>
     </div>`;
 
@@ -129,6 +204,7 @@ function updateCartCount() {
   const countElement = document.getElementById("cart-count");
   if (countElement) {
     countElement.textContent = getCartCount();
+    countElement.hidden = getCartCount() === 0; // no "0" bubble
   }
 }
 
@@ -137,24 +213,45 @@ function updateWishCount() {
   const countElement = document.getElementById("wish-count");
   if (countElement) {
     countElement.textContent = getWishlist().length;
+    countElement.hidden = getWishlist().length === 0;
   }
 }
 
 // Mobile: open / close the menu
 // (classList.toggle adds the class "open" if it is missing, or removes it)
 function toggleMenu() {
-  document.getElementById("nav").classList.toggle("open");
+  const isOpen = document.getElementById("nav").classList.toggle("open");
+  document.getElementById("menu-btn").setAttribute("aria-expanded", isOpen);
 }
 
 // Logged in: open / close the small account menu under the avatar
 function toggleAccountMenu() {
   const menu = document.getElementById("account-menu");
-  if (menu.style.display === "block") {
-    menu.style.display = "none";
-  } else {
+  const isOpen = menu.style.display !== "block";
+  if (isOpen) {
     menu.style.display = "block";
+  } else {
+    menu.style.display = "none";
   }
+  document.getElementById("account-btn").setAttribute("aria-expanded", isOpen);
 }
+
+// Escape closes an open menu and goes back to its button
+document.addEventListener("keydown", function (event) {
+  if (event.key !== "Escape") {
+    return;
+  }
+  const nav = document.getElementById("nav");
+  if (nav && nav.classList.contains("open")) {
+    toggleMenu();
+    document.getElementById("menu-btn").focus();
+  }
+  const menu = document.getElementById("account-menu");
+  if (menu && menu.style.display === "block") {
+    toggleAccountMenu();
+    document.getElementById("account-btn").focus();
+  }
+});
 
 function logoutUser() {
   logout();                // from store.js
@@ -178,13 +275,14 @@ function showFooter() {
       </div>
       <form class="newsletter-form" onsubmit="submitNewsletter(event)" novalidate>
         <label for="newsletter-email" class="hidden-label">Email address</label>
-        <input type="email" id="newsletter-email" placeholder="Your email">
+        <input type="email" id="newsletter-email" autocomplete="email" placeholder="Your email">
         <button type="submit" class="btn btn-primary">Subscribe</button>
-        <p class="form-error" id="newsletter-error"></p>
+        <p class="form-error" id="newsletter-email-error"></p>
       </form>
     </div>
 
-    <div class="container footer-columns">
+    <div class="container">
+    <div class="footer-columns">
       <div>
         <h3 class="footer-title">Shop</h3>
         <ul class="footer-links">
@@ -208,10 +306,13 @@ function showFooter() {
         <p>Fundamental Web Design<br>Class DS-G3 · Group 3</p>
       </div>
     </div>
+    </div>
 
-    <div class="container footer-bottom">
+    <div class="container">
+    <div class="footer-bottom">
       <p>&copy; 2026 Zenex. Student project.</p>
       <p>Demo store: no real payments, and accounts are saved only in this browser.</p>
+    </div>
     </div>`;
 }
 
@@ -220,13 +321,14 @@ function submitNewsletter(event) {
   event.preventDefault(); // stop the form from reloading the page
 
   const input = document.getElementById("newsletter-email");
-  const error = document.getElementById("newsletter-error");
 
+  let message = "";
   if (!isValidEmail(input.value)) {
-    error.textContent = "Please enter a valid email address.";
+    message = "Please enter a valid email address.";
+  }
+  if (!checkFields([["newsletter-email", message]])) {
     return;
   }
-  error.textContent = "";
   input.value = "";
   showMessage("Thanks for subscribing! (Demo only: no emails are sent.)");
 }
@@ -234,27 +336,37 @@ function submitNewsletter(event) {
 
 /* -------------------------- PRODUCT CARD -------------------------- */
 
+// Returns the HTML text of the heart button.
+// data-wish-id lets us update every heart of the same product at once.
+// aria-pressed tells screen readers if it is saved.
+function createWishButton(product, extraClass) {
+  const saved = isInWishlist(product.id);
+  let classes = "wish-btn";
+  if (extraClass) {
+    classes += " " + extraClass;
+  }
+  if (saved) {
+    classes += " saved";
+  }
+  return `<button type="button" class="${classes}" data-wish-id="${product.id}"
+    onclick="handleWishlist(${product.id}, this)" aria-pressed="${saved}"
+    aria-label="Save ${product.title} to wishlist">${saved ? "♥" : "♡"}</button>`;
+}
+
 // Returns the HTML text of one product card.
 // Use it like: grid.innerHTML += createProductCard(product);
 function createProductCard(product) {
-  // Filled red heart if the product is already in the wishlist
-  let heart = "♡";
-  let heartClass = "wish-btn";
-  if (isInWishlist(product.id)) {
-    heart = "♥";
-    heartClass = "wish-btn saved";
-  }
-
   return `
     <article class="card">
-      <button class="${heartClass}" onclick="handleWishlist(${product.id}, this)" aria-label="Save ${product.title} to wishlist">${heart}</button>
+      ${createWishButton(product)}
       <a href="product.html?id=${product.id}" class="card-link">
         <p class="card-category">${getCategoryLabel(product.category)}</p>
         <img src="${product.image}" alt="${product.alt}" class="card-img">
         <h3 class="card-title">${product.title}</h3>
       </a>
       <p class="card-price">${formatPrice(product.price)}</p>
-      <button class="btn btn-outline btn-full" onclick="handleAddToCart(${product.id})">Add to Cart</button>
+      <button class="btn btn-outline btn-full" onclick="handleAddToCart(${product.id})"
+              aria-label="Add to Cart: ${product.title}">Add to Cart</button>
     </article>`;
 }
 
@@ -271,34 +383,44 @@ function handleWishlist(id, button) {
   const added = toggleWishlist(id); // from store.js
   const product = getProductById(id);
 
+  // The same product can be on the page twice, so update all its hearts
+  for (const heart of document.querySelectorAll(`[data-wish-id="${id}"]`)) {
+    heart.textContent = added ? "♥" : "♡";
+    heart.classList.toggle("saved", added);
+    heart.setAttribute("aria-pressed", added);
+  }
+
   if (added) {
-    button.textContent = "♥";
-    button.classList.add("saved");
     showMessage(product.title + " saved to your wishlist.");
   } else {
-    button.textContent = "♡";
-    button.classList.remove("saved");
     showMessage(product.title + " removed from your wishlist.");
   }
 
-  // On the profile page, redraw the wishlist so the removed card disappears
+  // On the profile page, redraw the wishlist so the removed card disappears,
+  // then give the keyboard focus a new place to be
   if (currentPage === "profile") {
     showWishlist(); // from pages/profile.js
+    const next = document.querySelector("#wish-grid .wish-btn, #wish-grid a");
+    if (next) {
+      next.focus();
+    }
   }
 }
 
 
 /* ----------------------- MESSAGE (TOAST) ----------------------- */
 
-// Shows a small black message at the bottom for 2.5 seconds
+// Shows a small black message at the bottom for 3 seconds
+let messageTimer = null;
+
 function showMessage(text) {
   const box = document.getElementById("message");
   box.textContent = text;
-  box.style.display = "block";
 
-  setTimeout(function () {
-    box.style.display = "none";
-  }, 2500);
+  clearTimeout(messageTimer); // an older message must not hide this one early
+  messageTimer = setTimeout(function () {
+    box.textContent = "";
+  }, 3000);
 }
 
 
@@ -310,13 +432,19 @@ let afterLoginAction = null;
 
 function openLoginPopup(afterLogin) {
   afterLoginAction = afterLogin || null;
+  // Start with empty forms and no old errors
+  document.getElementById("login-form").reset();
+  document.getElementById("signup-form").reset();
+  for (const id of ["login-email", "login-password", "signup-name", "signup-email", "signup-password"]) {
+    setFieldError(id, "");
+  }
   showLoginForm();
-  document.getElementById("login-popup").style.display = "flex";
+  document.getElementById("login-popup").showModal(); // built into <dialog>
   document.getElementById("login-email").focus();
 }
 
 function closeLoginPopup() {
-  document.getElementById("login-popup").style.display = "none";
+  document.getElementById("login-popup").close();
 }
 
 // Switch between the "Log in" and "Sign up" tabs
@@ -325,6 +453,8 @@ function showLoginForm() {
   document.getElementById("signup-form").style.display = "none";
   document.getElementById("tab-login").classList.add("active");
   document.getElementById("tab-signup").classList.remove("active");
+  document.getElementById("tab-login").setAttribute("aria-pressed", "true");
+  document.getElementById("tab-signup").setAttribute("aria-pressed", "false");
 }
 
 function showSignupForm() {
@@ -332,6 +462,8 @@ function showSignupForm() {
   document.getElementById("signup-form").style.display = "block";
   document.getElementById("tab-signup").classList.add("active");
   document.getElementById("tab-login").classList.remove("active");
+  document.getElementById("tab-signup").setAttribute("aria-pressed", "true");
+  document.getElementById("tab-login").setAttribute("aria-pressed", "false");
 }
 
 function submitLogin(event) {
@@ -339,9 +471,17 @@ function submitLogin(event) {
   const email = document.getElementById("login-email").value;
   const password = document.getElementById("login-password").value;
 
+  const ok = checkFields([
+    ["login-email", isValidEmail(email) ? "" : "Please enter a valid email address."],
+    ["login-password", password !== "" ? "" : "Please enter your password."]
+  ]);
+  if (!ok) {
+    return;
+  }
+
   const error = login(email, password); // from store.js
   if (error !== "") {
-    document.getElementById("login-error").textContent = error;
+    checkFields([["login-password", error]]);
     return;
   }
   loginSuccess();
@@ -353,9 +493,18 @@ function submitSignup(event) {
   const email = document.getElementById("signup-email").value;
   const password = document.getElementById("signup-password").value;
 
+  const ok = checkFields([
+    ["signup-name", name.trim() !== "" ? "" : "Please enter your name."],
+    ["signup-email", isValidEmail(email) ? "" : "Please enter a valid email address."],
+    ["signup-password", password.length >= 6 ? "" : "Password must be at least 6 characters."]
+  ]);
+  if (!ok) {
+    return;
+  }
+
   const error = signUp(name, email, password); // from store.js
   if (error !== "") {
-    document.getElementById("signup-error").textContent = error;
+    checkFields([["signup-email", error]]); // the email is already used
     return;
   }
   loginSuccess();
@@ -373,47 +522,48 @@ function loginSuccess() {
 
 // The popup and message box go into <div id="popup-area"> (on every page)
 document.getElementById("popup-area").innerHTML = `
-  <div class="popup" id="login-popup">
-    <div class="popup-box">
+  <dialog class="popup-box" id="login-popup" aria-label="Log in or sign up">
       <button class="popup-close" onclick="closeLoginPopup()" aria-label="Close">&times;</button>
 
       <div class="popup-tabs">
-        <button class="tab active" id="tab-login" onclick="showLoginForm()">Log in</button>
-        <button class="tab" id="tab-signup" onclick="showSignupForm()">Sign up</button>
+        <button class="tab active" id="tab-login" onclick="showLoginForm()" aria-pressed="true">Log in</button>
+        <button class="tab" id="tab-signup" onclick="showSignupForm()" aria-pressed="false">Sign up</button>
       </div>
       <p class="popup-intro">Log in or create an account. Your cart will be kept.</p>
 
       <form id="login-form" class="fade-in" onsubmit="submitLogin(event)" novalidate>
         <div class="form-group">
           <label for="login-email">Email</label>
-          <input type="email" id="login-email">
+          <input type="email" id="login-email" autocomplete="email">
+          <p class="form-error" id="login-email-error"></p>
         </div>
         <div class="form-group">
           <label for="login-password">Password</label>
-          <input type="password" id="login-password">
+          <input type="password" id="login-password" autocomplete="current-password">
+          <p class="form-error" id="login-password-error"></p>
         </div>
-        <p class="form-error" id="login-error"></p>
         <button type="submit" class="btn btn-primary btn-full">Log in</button>
       </form>
 
       <form id="signup-form" class="fade-in" onsubmit="submitSignup(event)" novalidate>
         <div class="form-group">
           <label for="signup-name">Full name</label>
-          <input type="text" id="signup-name">
+          <input type="text" id="signup-name" autocomplete="name">
+          <p class="form-error" id="signup-name-error"></p>
         </div>
         <div class="form-group">
           <label for="signup-email">Email</label>
-          <input type="email" id="signup-email">
+          <input type="email" id="signup-email" autocomplete="email">
+          <p class="form-error" id="signup-email-error"></p>
         </div>
         <div class="form-group">
           <label for="signup-password">Password (at least 6 characters)</label>
-          <input type="password" id="signup-password">
+          <input type="password" id="signup-password" autocomplete="new-password">
+          <p class="form-error" id="signup-password-error"></p>
         </div>
         <p class="form-note">Demo only: accounts are saved in this browser and are not secure. Do not use a real password.</p>
-        <p class="form-error" id="signup-error"></p>
         <button type="submit" class="btn btn-primary btn-full">Create account</button>
       </form>
-    </div>
-  </div>
+  </dialog>
 
-  <div class="toast" id="message"></div>`;
+  <div class="toast" id="message" role="status"></div>`;

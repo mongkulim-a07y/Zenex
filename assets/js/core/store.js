@@ -172,6 +172,12 @@ function isValidEmail(email) {
   return email.includes("@") && email.includes(".");
 }
 
+// Phone is optional. If given: only numbers (a "+" at the start is OK), at least 8 digits
+function isValidPhone(phone) {
+  const digits = phone.replaceAll(" ", "");
+  return digits === "" || (!isNaN(Number(digits)) && digits.length >= 8);
+}
+
 // Create an account and log in.
 // Returns an error message, or "" (empty text) if everything is OK.
 function signUp(name, email, password) {
@@ -246,9 +252,7 @@ function updateProfile(name, phone, address) {
     return "Please enter your name.";
   }
 
-  // Phone is optional. If given: only numbers (a "+" at the start is OK), at least 8 digits
-  const digits = phone.replaceAll(" ", "");
-  if (digits !== "" && (isNaN(Number(digits)) || digits.length < 8)) {
+  if (!isValidPhone(phone)) {
     return "Please enter a valid phone number, e.g. 012 345 678.";
   }
 

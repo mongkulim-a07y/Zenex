@@ -7,47 +7,62 @@ showFooter();
 const productId = Number(new URLSearchParams(window.location.search).get("id"));
 const product = getProductById(productId); // from data.js (undefined if not found)
 
-/* TODO (Bou Kolheng):
 
-   1. Get the box:  const detail = document.getElementById("product-detail");
+function showProduct() {
+  const detail = document.getElementById("product-detail");
 
-   2. If there is no product (if (!product) { ... }):
-        detail.innerHTML = `<p class="empty-box">Product not found.
-                            <a href="shop.html">Back to shop</a></p>`;
+  if (!product) {
+    detail.innerHTML = `
+      <div class="empty-box product-missing">
+        <h1>Product not found</h1>
+        <p>This product may have been removed.</p>
+        <a href="shop.html" class="btn btn-primary">Browse products</a>
+      </div>`;
+    document.title = "Product not found | Zenex";
+    return;
+  }
 
-   3. Otherwise, build the HTML with a template string:
-        image (src = product.image, alt = product.alt), category name
-        (getCategoryLabel(product.category)), title in an <h1>,
-        formatPrice(product.price), product.description,
-        a quantity input:
+  document.title = product.title + " | Zenex";
+
+  detail.innerHTML = `
+    <img src="${product.image}" alt="${product.alt}" class="product-photo">
+
+    <div>
+      <p class="product-category">${getCategoryLabel(product.category)}</p>
+      <h1>${product.title}</h1>
+      <p class="product-price">${formatPrice(product.price)}</p>
+      <p class="product-text">${product.description}</p>
+
+      <form onsubmit="addThisProduct(event)" novalidate>
+        <div class="form-group qty-group">
           <label for="qty">Quantity</label>
-          <input type="number" id="qty" value="1" min="1" max="99">
+          <input type="number" id="qty" value="1" min="1" max="99" inputmode="numeric">
           <p class="form-error" id="qty-error"></p>
-        and a button:
-          <button class="btn btn-primary" onclick="addThisProduct()">Add to Cart</button>
-      Also change the tab title:  document.title = product.title + " | Zenex";
+        </div>
 
-   3b. Heart (wishlist) button next to "Add to Cart" (added by Im Sopheakmongkul).
-       Before building the HTML, choose the heart:
-          let heart = "♡";
-          let heartClass = "wish-btn wish-btn-large";
-          if (isInWishlist(product.id)) {
-            heart = "♥";
-            heartClass = "wish-btn wish-btn-large saved";
-          }
-       Then put the two buttons in one row:
-          <div class="buy-row">
-            <button class="btn btn-primary" onclick="addThisProduct()">Add to Cart</button>
-            <button class="${heartClass}" onclick="handleWishlist(${product.id}, this)"
-                    aria-label="Save to wishlist">${heart}</button>
-          </div>
-       handleWishlist (layout.js) does the rest: it saves, changes ♡/♥ and
-       updates the heart number in the header. In product.css add:
-          .buy-row { display: flex; gap: 12px; align-items: center; }
+        <div class="buy-row">
+          <button type="submit" class="btn btn-primary">Add to Cart</button>
+          ${createWishButton(product, "wish-btn-large")}
+        </div>
+      </form>
+    </div>`;
+}
 
-   4. Write addThisProduct():
-        const qty = Number(document.getElementById("qty").value);
-        if qty is less than 1 or more than 99 -> show an error in #qty-error
-        else -> addToCart(product.id, qty); and showMessage("Added to cart!");
-      (The number on the cart icon updates by itself.)
-*/
+function addThisProduct(event) {
+  event.preventDefault();
+  const qty = Number(document.getElementById("qty").value);
+
+  let message = "";
+  if (!Number.isInteger(qty) || qty < 1 || qty > 99) {
+    message = "Please enter a whole number from 1 to 99.";
+  }
+  if (!checkFields([["qty", message]])) {
+    return;
+  }
+
+  addToCart(product.id, qty); // from store.js
+  showMessage(`${qty} × ${product.title} added to cart.`);
+}
+
+
+showProduct();

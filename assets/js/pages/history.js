@@ -30,7 +30,8 @@ function showHistory() {
   }
 
   // One card per order
-  let html = `<p class="history-count">${orders.length} order(s) for ${user.email}</p>`;
+  const word = orders.length === 1 ? "order" : "orders";
+  let html = `<p class="history-count">${orders.length} ${word} for ${escapeHTML(user.email)}</p>`;
 
   for (const order of orders) {
     let itemRows = "";
@@ -46,13 +47,13 @@ function showHistory() {
       <article class="order-card">
         <div class="order-head">
           <div>
-            <p class="order-id">${order.orderId}</p>
-            <p class="order-date">${order.date}</p>
+            <h2 class="order-id">${order.orderId}</h2>
+            <p class="order-date">${formatDate(order)}</p>
           </div>
           <p class="order-total">${formatPrice(order.total)}</p>
         </div>
         <ul class="order-items">${itemRows}</ul>
-        <p class="order-address">Deliver to: ${order.name}, ${order.address}</p>
+        <p class="order-address">Deliver to: ${escapeHTML(order.name)}, ${escapeHTML(order.address)}</p>
       </article>`;
   }
 

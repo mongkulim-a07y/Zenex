@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop | Zenex</title>
+  <link rel="icon" href="assets/images/icons/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
   <link rel="stylesheet" href="assets/css/pages/shop.css">
@@ -18,15 +19,21 @@
     <section class="shop-toolbar">
       <div class="form-group">
         <label for="search">Search products</label>
-        <input type="search" id="search" placeholder="e.g. backpack">
+        <input type="search" id="search" placeholder="e.g. backpack" oninput="searchProducts()">
       </div>
-      <!-- TODO: filter buttons (All + 4 categories), see shop.js -->
-      <div class="filters" id="filters"></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter by category">
+        <button class="chip" id="chip-all" onclick="chooseCategory('all')">All</button>
+        <button class="chip" id="chip-electronics" onclick="chooseCategory('electronics')">Electronics</button>
+        <button class="chip" id="chip-fashion" onclick="chooseCategory('fashion')">Fashion</button>
+        <button class="chip" id="chip-home" onclick="chooseCategory('home')">Home Essentials</button>
+        <button class="chip" id="chip-accessories" onclick="chooseCategory('accessories')">Accessories</button>
+      </div>
     </section>
 
     <!-- e.g. "Showing 4 products" -->
-    <p class="results-status" id="results-status"></p>
+    <p class="results-status" id="results-status" role="status"></p>
 
+    <h2 class="hidden-label">Products</h2>
     <div class="product-grid" id="product-grid"></div>
   </main>
 
