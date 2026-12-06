@@ -311,6 +311,13 @@ function showFooter() {
     <div class="container">
     <div class="footer-bottom">
       <p>&copy; 2026 Zenex. Student project.</p>
+      <!-- Social media icons, between the two texts -->
+      <ul class="footer-social">
+        <li><a href="https://www.facebook.com/" target="_blank"><img src="assets/images/icons/social-facebook.svg" alt="Facebook"></a></li>
+        <li><a href="https://www.instagram.com/" target="_blank"><img src="assets/images/icons/social-instagram.svg" alt="Instagram"></a></li>
+        <li><a href="https://telegram.org/" target="_blank"><img src="assets/images/icons/social-telegram.svg" alt="Telegram"></a></li>
+        <li><a href="https://www.tiktok.com/" target="_blank"><img src="assets/images/icons/social-tiktok.svg" alt="TikTok"></a></li>
+      </ul>
       <p>Demo store: no real payments, and accounts are saved only in this browser.</p>
     </div>
     </div>`;
