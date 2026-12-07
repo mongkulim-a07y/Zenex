@@ -152,23 +152,6 @@ function showHeader(activePage) {
 
   document.getElementById("site-header").innerHTML = `
     <a href="#main" class="skip-link">Skip to content</a>
-    <div class="topbar">
-      <div class="container topbar-inner">
-        <div class="topbar-side">
-          <p><span class="grey">Open online:</span> <strong>24 hours, 7 days</strong></p>
-        </div>
-        <p>
-          <span class="grey">Browse freely, log in only when you check out.</span>
-          <a href="shop.html" class="topbar-link">Shop now</a>
-        </p>
-        <div class="topbar-side topbar-right">
-          <a href="history.html">Track your orders</a>
-          <a href="https://www.facebook.com/" target="_blank"><img src="assets/images/icons/facebook.svg" alt="Facebook"></a>
-          <a href="https://www.instagram.com/" target="_blank"><img src="assets/images/icons/instagram.svg" alt="Instagram"></a>
-        </div>
-      </div>
-    </div>
-
     <div class="container header-inner">
       <a href="index.html" class="logo">
         <img src="assets/images/icons/logo.svg" alt=""> Zenex
@@ -268,19 +251,6 @@ function showFooter() {
   }
 
   document.getElementById("site-footer").innerHTML = `
-    <div class="container newsletter">
-      <div>
-        <h2>Sign up to our newsletter.</h2>
-        <p>Be the first to hear about new products and offers.</p>
-      </div>
-      <form class="newsletter-form" onsubmit="submitNewsletter(event)" novalidate>
-        <input type="email" id="newsletter-email" autocomplete="email" placeholder="Your email"
-               aria-label="Email address">
-        <button type="submit" class="btn btn-primary">Subscribe</button>
-        <p class="form-error" id="newsletter-email-error"></p>
-      </form>
-    </div>
-
     <div class="container">
     <div class="footer-columns">
       <div>
@@ -321,23 +291,6 @@ function showFooter() {
       <p>Demo store: no real payments, and accounts are saved only in this browser.</p>
     </div>
     </div>`;
-}
-
-// Newsletter (demo): check the email, then say thank you. Nothing is sent.
-function submitNewsletter(event) {
-  event.preventDefault(); // stop the form from reloading the page
-
-  const input = document.getElementById("newsletter-email");
-
-  let message = "";
-  if (!isValidEmail(input.value)) {
-    message = "Please enter a valid email address.";
-  }
-  if (!checkFields([["newsletter-email", message]])) {
-    return;
-  }
-  input.value = "";
-  showMessage("Thanks for subscribing! (Demo only: no emails are sent.)");
 }
 
 

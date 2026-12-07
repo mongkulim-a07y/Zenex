@@ -173,10 +173,10 @@ textarea:focus-visible {
   padding: 10px 16px;
 }
 
-/* <main> is at least one screen tall (117px = header), so the footer does not
+/* <main> is at least one screen tall (73px = header), so the footer does not
    jump from the middle of the page while JavaScript is filling the content */
 main {
-  min-height: calc(100vh - 117px);
+  min-height: calc(100vh - 73px);
 }
 
 /* <main> gets focus after "Skip to content"; it needs no outline */

@@ -10,61 +10,13 @@
 
 .header {
   position: sticky;
-  top: -44px;         /* the black bar scrolls away, the white bar stays */
+  top: 0;             /* stays at the top when you scroll */
   z-index: 10;
   /* The header is filled by JavaScript a moment after the page appears.
-     height keeps its space, and the background already draws the black
-     top bar (44px), so the page does not jump or flash while it loads. */
-  height: 117px;      /* fixed, so open menus hang over the page below */
-  background: linear-gradient(var(--ink) 44px, #ffffff 44px);
+     height keeps its space, so the page does not jump while it loads. */
+  height: 73px;       /* fixed, so open menus hang over the page below */
+  background: #ffffff;
   border-bottom: 1px solid var(--border);
-}
-
-/* Thin black bar at the very top */
-.topbar {
-  background: var(--ink);
-  color: #ffffff;
-  font-size: 12px;
-}
-
-.topbar-inner {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 24px;
-  min-height: 44px;
-  text-align: center;
-}
-
-.topbar .grey {
-  color: #a8a29e;
-}
-
-.topbar a {
-  color: #ffffff;
-  font-weight: 600;
-}
-
-.topbar-link {
-  margin-left: 4px;
-}
-
-/* Left and right parts are hidden on phones */
-.topbar-side {
-  display: none;
-}
-
-.topbar-right {
-  align-items: center;
-  gap: 16px;
-}
-
-.topbar-right a {
-  text-decoration: none;
-}
-
-.topbar-right img {
-  width: 16px;
 }
 
 /* White bar: logo, menu, icons */
@@ -578,49 +530,11 @@ textarea[aria-invalid="true"] {
   font-size: 13px;
 }
 
-.newsletter {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  padding-bottom: 32px;
-}
-
-.newsletter h2 {
-  font-size: 28px;
-  font-weight: 500;
-}
-
-.newsletter p {
-  color: var(--grey);
-}
-
-.newsletter-form {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.newsletter-form input {
-  flex: 1;
-  min-width: 200px;
-  background: #ffffff;
-  border-color: var(--control-border);
-  color: var(--ink);
-}
-
-.newsletter-form .form-error {
-  width: 100%;
-  color: var(--red);
-}
-
-/* The line is on an inner box, so it is as wide as the text */
 .footer-columns {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
-  padding-top: 32px;
   padding-bottom: 32px;
-  border-top: 1px solid var(--border);
 }
 
 .footer-title {
@@ -832,16 +746,6 @@ textarea[aria-invalid="true"] {
     gap: 24px;
   }
 
-  .newsletter {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .newsletter-form {
-    width: 480px;
-  }
-
   .footer-columns {
     grid-template-columns: repeat(4, 1fr);
   }
@@ -876,16 +780,7 @@ textarea[aria-invalid="true"] {
 
   /* The header is taller on big screens (see .header above) */
   .header {
-    height: 133px;
-  }
-
-  /* Top bar: 3 parts */
-  .topbar-inner {
-    justify-content: space-between;
-  }
-
-  .topbar-side {
-    display: flex;
+    height: 89px;
   }
 
   .header-inner {

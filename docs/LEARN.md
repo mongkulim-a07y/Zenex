@@ -130,7 +130,7 @@ The browser does the rest: Escape closes it and the Tab key stays inside.
 | CSS | Meaning |
 |---|---|
 | `:root { --accent: #a16207; }` then `color: var(--accent);` | **CSS variables:** set a colour once, use it everywhere |
-| `position: sticky; top: -44px;` | The header stays when you scroll, but its 44px black bar scrolls away |
+| `position: sticky; top: 0;` | The header stays at the top when you scroll |
 | `position: fixed;` | Stays in the same place on the screen (popup, message) |
 | `grid-area: 1 / 1;` on two items | Both use the same cell, one on top of the other (cart number on the icon) |
 | `justify-self: end;` + `align-self: start;` | Push a grid item into the top-right corner of its cell (heart on a product picture) |
