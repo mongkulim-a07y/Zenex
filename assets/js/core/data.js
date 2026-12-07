@@ -18,10 +18,10 @@
    e.g. heroImage: "assets/images/hero/electronics.jpg".
    Leave it "" to show the first product's picture instead. */
 const CATEGORIES = [
-  { id: "electronics", label: "Electronics", heroImage: "assets/images/hero/download.jfif" },
-  { id: "fashion", label: "Fashion", heroImage: "" },
-  { id: "home", label: "Home Essentials", heroImage: "" },
-  { id: "accessories", label: "Accessories", heroImage: "" }
+  { id: "electronics", label: "Electronics", heroImage: "assets/images/hero/ivan-didenko-jxCGoUiBAiA-unsplash.jpg" },
+  { id: "fashion", label: "Fashion", heroImage: "assets/images/hero/malvestida-u79wy47kvVs-unsplash.jpg" },
+  { id: "home", label: "Home Essentials", heroImage: "assets/images/hero/svitlana-VFmDiQtkxlw-unsplash.jpg" },
+  { id: "accessories", label: "Accessories", heroImage: "assets/images/hero/harper-sunday-uRuF9ABj0NY-unsplash.jpg" }
 ];
 
 const PRODUCTS = [
