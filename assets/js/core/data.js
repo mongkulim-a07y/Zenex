@@ -66,6 +66,16 @@ const PRODUCTS = [
     alt: "Small round blue Bluetooth speaker",
     description: "Compact speaker with rich bass, 12-hour playtime and a splash-proof body."
   },
+  {
+    id: 17,
+    title: "Wireless Mouse",
+    category: "electronics",
+    price: 17.99,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-electronics.svg",
+    alt: "Black wireless computer mouse",
+    description: "Quiet-click wireless mouse with adjustable speed and a battery that lasts for months."
+  },
 
   /* ---------- Fashion ---------- */
   {
@@ -107,6 +117,16 @@ const PRODUCTS = [
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Grey hooded sweatshirt with a front pocket",
     description: "Warm fleece-lined hoodie with a kangaroo pocket and adjustable hood."
+  },
+  {
+    id: 18,
+    title: "Baseball Cap",
+    category: "fashion",
+    price: 11.5,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-fashion.svg",
+    alt: "Plain navy baseball cap",
+    description: "Cotton cap with a curved brim and an adjustable strap that fits most sizes."
   },
 
   /* ---------- Home Essentials ---------- */
@@ -150,6 +170,16 @@ const PRODUCTS = [
     alt: "Woven storage basket with handles",
     description: "Foldable woven basket for clothes, toys or books. Keeps any room tidy."
   },
+  {
+    id: 19,
+    title: "Scented Candle",
+    category: "home",
+    price: 9.99,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-home.svg",
+    alt: "Scented candle in a glass jar",
+    description: "Soy wax candle with a light vanilla scent and about 40 hours of burn time."
+  },
 
   /* ---------- Accessories ---------- */
   {
@@ -191,6 +221,16 @@ const PRODUCTS = [
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Matte black stainless steel water bottle",
     description: "Double-wall insulated bottle that keeps drinks cold for 24 hours or hot for 12."
+  },
+  {
+    id: 20,
+    title: "Analog Wristwatch",
+    category: "accessories",
+    price: 29.0,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-accessories.svg",
+    alt: "Wristwatch with a white dial and brown leather strap",
+    description: "Simple analog watch with a leather strap, easy to read and splash resistant."
   }
 ];
 

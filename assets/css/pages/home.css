@@ -95,6 +95,11 @@
   font-size: 13px;
 }
 
+/* Each category shows 4 products (one full row). The rest are on the shop page. */
+.category-block .card:nth-of-type(n+5) {
+  display: none;
+}
+
 /* Phones: only 2 products per category, so the page is not so long.
    "See all products" shows the rest. */
 @media (max-width: 767px) {
