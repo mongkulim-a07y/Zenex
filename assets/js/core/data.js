@@ -5,7 +5,7 @@
    Product shape:
      { id, title, category, price, stock, image, alt, description }
    stock is how many are left. 0 = out of stock (the card shows "Notify me").
-   category is one of: "electronics" | "fashion" | "home" | "accessories"
+   category is one of: "electronics" | "fashion" | "home" | "accessories" | "work-shop"
    ("All" is a filter option on the shop page, not a category.)
 
    Images point to category placeholders for now. Put real photos in
@@ -21,7 +21,8 @@ const CATEGORIES = [
   { id: "electronics", label: "Electronics", heroImage: "assets/images/hero/ivan-didenko-jxCGoUiBAiA-unsplash.jpg" },
   { id: "fashion", label: "Fashion", heroImage: "assets/images/hero/malvestida-u79wy47kvVs-unsplash.jpg" },
   { id: "home", label: "Home Essentials", heroImage: "assets/images/hero/svitlana-VFmDiQtkxlw-unsplash.jpg" },
-  { id: "accessories", label: "Accessories", heroImage: "assets/images/hero/harper-sunday-uRuF9ABj0NY-unsplash.jpg" }
+  { id: "accessories", label: "Accessories", heroImage: "assets/images/hero/harper-sunday-uRuF9ABj0NY-unsplash.jpg" },
+  { id: "work-shop", label: "Work Shop", heroImage: "#" }
 ];
 
 const PRODUCTS = [
@@ -231,6 +232,48 @@ const PRODUCTS = [
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Wristwatch with a white dial and brown leather strap",
     description: "Simple analog watch with a leather strap, easy to read and splash resistant."
+  },
+
+  /* ---------- Work Shop ---------- */
+  {
+    id: 21,
+    title: "Cordless Drill",
+    category: "work-shop",
+    price: 49.99,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-work-shop.svg",
+    alt: "Cordless power drill with a battery pack",
+    description: "Rechargeable drill with two speeds and a set of common bits for home repairs."
+  },
+  {
+    id: 22,
+    title: "Hand Tool Set",
+    category: "work-shop",
+    price: 28.5,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-work-shop.svg",
+    alt: "Open case with a hammer, pliers and screwdrivers",
+    description: "Everyday kit with a hammer, pliers, screwdrivers and a wrench in a carry case."
+  },
+  {
+    id: 23,
+    title: "Tape Measure",
+    category: "work-shop",
+    price: 6.99,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-work-shop.svg",
+    alt: "Yellow retractable tape measure",
+    description: "5 metre tape measure with a locking button and a belt clip."
+  },
+  {
+    id: 24,
+    title: "Safety Gloves",
+    category: "work-shop",
+    price: 8.5,
+    stock: 10,
+    image: "assets/images/placeholders/placeholder-work-shop.svg",
+    alt: "Pair of grey work gloves with coated palms",
+    description: "Breathable work gloves with a coated palm for a firm grip."
   }
 ];
 

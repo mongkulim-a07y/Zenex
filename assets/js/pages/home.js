@@ -8,9 +8,9 @@ showHeader("index");
 showFooter();
 
 
-/* Hero: one picture per category */
+/* Hero: 2 x 2 pictures, from the first 4 categories only */
 let heroHTML = "";
-for (const category of CATEGORIES) {
+for (const category of CATEGORIES.slice(0, 4)) {
   // use the category's own hero photo; if there is none, the first product's picture
   let picture = category.heroImage;
   if (picture === "") {
@@ -26,7 +26,9 @@ let newHTML = "";
 for (const category of CATEGORIES) {
   const productsInCategory = PRODUCTS.filter((p) => p.category === category.id);
   const newest = productsInCategory[productsInCategory.length - 1];
-  newHTML += createProductCard(newest);
+  if (newest) {   // a category with no products yet is skipped
+    newHTML += createProductCard(newest);
+  }
 }
 document.getElementById("new-grid").innerHTML = newHTML;
 

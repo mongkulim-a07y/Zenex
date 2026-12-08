@@ -828,3 +828,29 @@ textarea[aria-invalid="true"] {
     padding: 8px 24px;
   }
 }
+
+/* Smaller laptops: 5 categories need a tighter menu to stay on one line */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .logo {
+    margin-right: 0;
+  }
+
+  .nav,
+  .nav-links {
+    gap: 16px;
+  }
+
+  .nav-link {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .nav .btn-pill {
+    padding: 8px 12px;
+    white-space: nowrap;
+  }
+
+  .header-icons {
+    gap: 0;
+  }
+}

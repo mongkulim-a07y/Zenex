@@ -109,10 +109,11 @@
 }
 
 /* One soft tone per category */
-.tile-electronics { background: #e9e8e6; }
-.tile-fashion     { background: #f0e8e4; }
-.tile-home        { background: #e9ebe3; }
-.tile-accessories { background: #f2ebdd; }
+.tile-electronics { background: #d8e2ea; }
+.tile-fashion     { background: #f0d9d0; }
+.tile-home        { background: #d9e3cf; }
+.tile-accessories { background: #f0dfb4; }
+.tile-work-shop   { background: #e2dcec; }
 
 
 /* ---------- Features (3 blue icons) ---------- */
