@@ -18,11 +18,27 @@
    e.g. heroImage: "assets/images/hero/electronics.jpg".
    Leave it "" to show the first product's picture instead. */
 const CATEGORIES = [
-  { id: "electronics", label: "Electronics", heroImage: "assets/images/hero/ivan-didenko-jxCGoUiBAiA-unsplash.jpg" },
-  { id: "fashion", label: "Fashion", heroImage: "assets/images/hero/malvestida-u79wy47kvVs-unsplash.jpg" },
-  { id: "home", label: "Home Essentials", heroImage: "assets/images/hero/svitlana-VFmDiQtkxlw-unsplash.jpg" },
-  { id: "accessories", label: "Accessories", heroImage: "assets/images/hero/harper-sunday-uRuF9ABj0NY-unsplash.jpg" },
-  { id: "work-shop", label: "Work Shop", heroImage: "#" }
+  {
+    id: "electronics",
+    label: "Electronics",
+    heroImage: "assets/images/hero/ivan-didenko-jxCGoUiBAiA-unsplash.jpg",
+  },
+  {
+    id: "fashion",
+    label: "Fashion",
+    heroImage: "assets/images/hero/malvestida-u79wy47kvVs-unsplash.jpg",
+  },
+  {
+    id: "home",
+    label: "Home Essentials",
+    heroImage: "assets/images/hero/svitlana-VFmDiQtkxlw-unsplash.jpg",
+  },
+  {
+    id: "accessories",
+    label: "Accessories",
+    heroImage: "assets/images/hero/harper-sunday-uRuF9ABj0NY-unsplash.jpg",
+  },
+  { id: "work-shop", label: "Work Shop", heroImage: "#" },
 ];
 
 const PRODUCTS = [
@@ -35,7 +51,8 @@ const PRODUCTS = [
     stock: 1,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Pair of white wireless earbuds in an open charging case",
-    description: "Bluetooth 5.3 earbuds with 24-hour battery life from the charging case and touch controls."
+    description:
+      "Bluetooth 5.3 earbuds with 24-hour battery life from the charging case and touch controls.",
   },
   {
     id: 2,
@@ -45,7 +62,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/products/PortablePowerBank.jpg",
     alt: "Slim black 10,000 mAh power bank with a USB-C cable",
-    description: "10,000 mAh slim power bank with USB-C fast charging. Charges a phone about twice."
+    description:
+      "10,000 mAh slim power bank with USB-C fast charging. Charges a phone about twice.",
   },
   {
     id: 3,
@@ -55,7 +73,8 @@ const PRODUCTS = [
     stock: 0,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Black smart watch showing step count on its screen",
-    description: "Tracks steps, heart rate and sleep, and shows phone notifications. Water resistant."
+    description:
+      "Tracks steps, heart rate and sleep, and shows phone notifications. Water resistant.",
   },
   {
     id: 4,
@@ -65,7 +84,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Small round blue Bluetooth speaker",
-    description: "Compact speaker with rich bass, 12-hour playtime and a splash-proof body."
+    description:
+      "Compact speaker with rich bass, 12-hour playtime and a splash-proof body.",
   },
   {
     id: 17,
@@ -73,9 +93,10 @@ const PRODUCTS = [
     category: "electronics",
     price: 17.99,
     stock: 10,
-    image: "assets/images/placeholders/placeholder-electronics.svg",
+    image: "assets/images/products/OIP.jpg",
     alt: "Black wireless computer mouse",
-    description: "Quiet-click wireless mouse with adjustable speed and a battery that lasts for months."
+    description:
+      "Quiet-click wireless mouse with adjustable speed and a battery that lasts for months.",
   },
 
   /* ---------- Fashion ---------- */
@@ -87,7 +108,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Folded plain white cotton t-shirt",
-    description: "Soft 100% cotton t-shirt with a relaxed fit. Easy to pair with anything."
+    description:
+      "Soft 100% cotton t-shirt with a relaxed fit. Easy to pair with anything.",
   },
   {
     id: 6,
@@ -95,9 +117,10 @@ const PRODUCTS = [
     category: "fashion",
     price: 45.0,
     stock: 10,
-    image: "assets/images/placeholders/placeholder-fashion.svg",
+    image: "assets/images/products/PortablePowerBank.jpg",
     alt: "Light blue denim jacket on a hanger",
-    description: "Timeless light-wash denim jacket with button front and two chest pockets."
+    description:
+      "Timeless light-wash denim jacket with button front and two chest pockets.",
   },
   {
     id: 7,
@@ -107,7 +130,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Pair of white low-top sneakers",
-    description: "Lightweight low-top sneakers with a cushioned sole for all-day comfort."
+    description:
+      "Lightweight low-top sneakers with a cushioned sole for all-day comfort.",
   },
   {
     id: 8,
@@ -117,7 +141,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Grey hooded sweatshirt with a front pocket",
-    description: "Warm fleece-lined hoodie with a kangaroo pocket and adjustable hood."
+    description:
+      "Warm fleece-lined hoodie with a kangaroo pocket and adjustable hood.",
   },
   {
     id: 18,
@@ -127,7 +152,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Plain navy baseball cap",
-    description: "Cotton cap with a curved brim and an adjustable strap that fits most sizes."
+    description:
+      "Cotton cap with a curved brim and an adjustable strap that fits most sizes.",
   },
 
   /* ---------- Home Essentials ---------- */
@@ -139,7 +165,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Set of four matte ceramic mugs in pastel colours",
-    description: "Set of four 350 ml ceramic mugs. Microwave and dishwasher safe."
+    description:
+      "Set of four 350 ml ceramic mugs. Microwave and dishwasher safe.",
   },
   {
     id: 10,
@@ -149,7 +176,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "White adjustable LED desk lamp",
-    description: "Adjustable desk lamp with three colour temperatures and a USB charging port."
+    description:
+      "Adjustable desk lamp with three colour temperatures and a USB charging port.",
   },
   {
     id: 11,
@@ -159,7 +187,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Rolled soft beige bath towel",
-    description: "Large, absorbent and quick-drying cotton towel that stays soft wash after wash."
+    description:
+      "Large, absorbent and quick-drying cotton towel that stays soft wash after wash.",
   },
   {
     id: 12,
@@ -169,7 +198,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Woven storage basket with handles",
-    description: "Foldable woven basket for clothes, toys or books. Keeps any room tidy."
+    description:
+      "Foldable woven basket for clothes, toys or books. Keeps any room tidy.",
   },
   {
     id: 19,
@@ -179,7 +209,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Scented candle in a glass jar",
-    description: "Soy wax candle with a light vanilla scent and about 40 hours of burn time."
+    description:
+      "Soy wax candle with a light vanilla scent and about 40 hours of burn time.",
   },
 
   /* ---------- Accessories ---------- */
@@ -191,7 +222,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Olive green canvas backpack",
-    description: "Durable canvas backpack with a padded 15-inch laptop sleeve and side pockets."
+    description:
+      "Durable canvas backpack with a padded 15-inch laptop sleeve and side pockets.",
   },
   {
     id: 14,
@@ -201,7 +233,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Black polarized sunglasses",
-    description: "Lightweight frame with polarized UV400 lenses that cut glare outdoors."
+    description:
+      "Lightweight frame with polarized UV400 lenses that cut glare outdoors.",
   },
   {
     id: 15,
@@ -211,7 +244,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Brown bifold leather wallet",
-    description: "Slim bifold wallet in genuine leather with six card slots and a cash pocket."
+    description:
+      "Slim bifold wallet in genuine leather with six card slots and a cash pocket.",
   },
   {
     id: 16,
@@ -221,7 +255,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Matte black stainless steel water bottle",
-    description: "Double-wall insulated bottle that keeps drinks cold for 24 hours or hot for 12."
+    description:
+      "Double-wall insulated bottle that keeps drinks cold for 24 hours or hot for 12.",
   },
   {
     id: 20,
@@ -231,7 +266,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Wristwatch with a white dial and brown leather strap",
-    description: "Simple analog watch with a leather strap, easy to read and splash resistant."
+    description:
+      "Simple analog watch with a leather strap, easy to read and splash resistant.",
   },
 
   /* ---------- Work Shop ---------- */
@@ -243,7 +279,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-work-shop.svg",
     alt: "Cordless power drill with a battery pack",
-    description: "Rechargeable drill with two speeds and a set of common bits for home repairs."
+    description:
+      "Rechargeable drill with two speeds and a set of common bits for home repairs.",
   },
   {
     id: 22,
@@ -253,7 +290,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-work-shop.svg",
     alt: "Open case with a hammer, pliers and screwdrivers",
-    description: "Everyday kit with a hammer, pliers, screwdrivers and a wrench in a carry case."
+    description:
+      "Everyday kit with a hammer, pliers, screwdrivers and a wrench in a carry case.",
   },
   {
     id: 23,
@@ -263,7 +301,7 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-work-shop.svg",
     alt: "Yellow retractable tape measure",
-    description: "5 metre tape measure with a locking button and a belt clip."
+    description: "5 metre tape measure with a locking button and a belt clip.",
   },
   {
     id: 24,
@@ -273,8 +311,8 @@ const PRODUCTS = [
     stock: 10,
     image: "assets/images/placeholders/placeholder-work-shop.svg",
     alt: "Pair of grey work gloves with coated palms",
-    description: "Breathable work gloves with a coated palm for a firm grip."
-  }
+    description: "Breathable work gloves with a coated palm for a firm grip.",
+  },
 ];
 
 // Find a product by its id, e.g. getProductById(3) -> the Smart Watch object
