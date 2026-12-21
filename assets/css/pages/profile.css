@@ -4,7 +4,7 @@
    Mobile-first: phone styles first, bigger screens at the bottom.
    ========================================================================== */
 
-/* Phones: summary card on top, tabs below (one column) */
+/* Phones: summary card on top, form below (one column) */
 .profile-layout {
   grid-template-columns: 1fr;   /* "display: grid" is set by profile.js */
   gap: 32px;
@@ -47,11 +47,9 @@
   word-break: break-all;   /* long emails wrap instead of overflowing */
 }
 
-/* Two numbers side by side: Orders | Wishlist */
+/* Number of orders */
 .profile-stats {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
   margin-bottom: 20px;
 }
 
@@ -79,21 +77,13 @@
 }
 
 
-/* ---------- Tabs (right) ---------- */
-/* .tab and .tab.active come from components.css (same as the login popup) */
-.profile-tabs {
-  display: flex;
-  gap: 24px;
-  margin-bottom: 24px;
-  border-bottom: 1px solid var(--border);
-}
-
-.profile-tabs .tab {
-  font-size: 15px;
-}
-
+/* ---------- Form (right) ---------- */
 .profile-form {
   max-width: 560px;
+}
+
+.profile-form h2 {
+  margin-bottom: 16px;
 }
 
 /* Disabled email field looks grey */
@@ -102,22 +92,9 @@
   color: var(--grey);
 }
 
-/* The empty message uses the whole width of the product grid */
-.wish-empty {
-  grid-column: 1 / -1;
-}
-
-
 /* ---------- Bigger screens ---------- */
-@media (min-width: 768px) {
-  /* Wishlist: 3 cards per row (the profile card takes space on desktop) */
-  #wish-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
 @media (min-width: 1024px) {
-  /* Summary card on the left (280px), tabs on the right */
+  /* Summary card on the left (280px), form on the right */
   .profile-layout {
     grid-template-columns: 280px 1fr;
   }

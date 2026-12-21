@@ -1,6 +1,5 @@
 /* Zenex: My Profile page (profile.html). Owner: Im Sopheakmongkul
-   Two tabs: "Personal info" (a form) and "Wishlist" (product cards).
-   Open the wishlist tab directly with  profile.html?tab=wishlist  */
+   A summary card and a form to edit your personal info. */
 
 showHeader("profile");
 showFooter();
@@ -8,11 +7,10 @@ showFooter();
 
 /* --------------------------- SUMMARY CARD --------------------------- */
 
-// Left card: first letter, name, email, and how many orders / saved items
+// Left card: first letter, name, email, and how many orders
 function showProfileCard() {
   const user = getCurrentUser();
   const orderCount = getOrders(user.email).length;
-  const wishCount = getWishlist().length;
 
   document.getElementById("profile-card").innerHTML = `
     <div class="profile-avatar">${escapeHTML(user.name.charAt(0).toUpperCase())}</div>
@@ -24,47 +22,13 @@ function showProfileCard() {
         <strong>${orderCount}</strong>
         <span>Orders</span>
       </a>
-      <a href="profile.html?tab=wishlist">
-        <strong>${wishCount}</strong>
-        <span>Wishlist</span>
-      </a>
     </div>
 
     <button class="btn btn-outline btn-full" onclick="logoutUser()">Log out</button>`;
-
-  document.getElementById("tab-wish-count").textContent = wishCount;
 }
 
 
-/* ------------------------------- TABS ------------------------------- */
-
-// tabName is "info" or "wishlist"
-function showTab(tabName) {
-  const infoPanel = document.getElementById("info-panel");
-  const wishPanel = document.getElementById("wishlist-panel");
-  const infoTab = document.getElementById("tab-info");
-  const wishTab = document.getElementById("tab-wishlist");
-
-  if (tabName === "wishlist") {
-    infoPanel.style.display = "none";
-    wishPanel.style.display = "block";
-    wishTab.classList.add("active");
-    infoTab.classList.remove("active");
-    wishTab.setAttribute("aria-pressed", "true");
-    infoTab.setAttribute("aria-pressed", "false");
-    showWishlist();
-  } else {
-    infoPanel.style.display = "block";
-    wishPanel.style.display = "none";
-    infoTab.classList.add("active");
-    wishTab.classList.remove("active");
-    infoTab.setAttribute("aria-pressed", "true");
-    wishTab.setAttribute("aria-pressed", "false");
-  }
-}
-
-
-/* ------------------------- TAB 1: PERSONAL INFO ------------------------- */
+/* ------------------------- PERSONAL INFO ------------------------- */
 
 // Put the saved info into the form
 // (phone and address are empty for accounts that never saved them)
@@ -104,41 +68,12 @@ function submitProfile(event) {
 }
 
 
-/* --------------------------- TAB 2: WISHLIST --------------------------- */
-
-// Also called by handleWishlist() in layout.js when a heart is clicked here
-function showWishlist() {
-  const products = getWishlistProducts();
-  const grid = document.getElementById("wish-grid");
-
-  if (products.length === 0) {
-    grid.innerHTML = `
-      <div class="empty-box wish-empty">
-        <p>Your wishlist is empty. Tap the ♡ on any product to save it here.</p>
-        <a href="shop.html" class="btn btn-primary">Browse products</a>
-      </div>`;
-  } else {
-    let html = "";
-    for (const product of products) {
-      html += createProductCard(product); // from layout.js
-    }
-    grid.innerHTML = html;
-  }
-
-  showProfileCard(); // update the numbers
-}
-
-
 /* ------------------------------- START ------------------------------- */
 
 if (getCurrentUser()) {
   document.getElementById("profile-area").style.display = "grid";
   showProfileCard();
   fillProfileForm();
-
-  // profile.html?tab=wishlist opens the wishlist tab
-  const startTab = new URLSearchParams(window.location.search).get("tab");
-  showTab(startTab);
 } else {
   document.getElementById("profile-login").style.display = "block";
 }

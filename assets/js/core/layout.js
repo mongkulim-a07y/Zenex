@@ -11,10 +11,8 @@
      escapeHTML(text)             -> use on anything the user typed
      setFieldError(id, message)   -> error under one form field
      checkFields(list)            -> check several fields at once
-     createWishButton(product)    -> HTML text of the heart button
      createProductCard(product)   -> HTML text of one product card
      handleAddToCart(id)          -> adds 1 item and shows a message
-     handleWishlist(id, button)   -> heart button: add to / remove from wishlist
      showMessage("Saved!")        -> small message at the bottom of the screen
      openLoginPopup(afterLogin)   -> login / sign-up popup
      updateCartCount()            -> refresh the number on the cart icon
@@ -143,10 +141,6 @@ function showHeader(activePage) {
 
       <div class="header-icons">
         <a href="shop.html?focus=search" class="icon-btn search-btn"><img src="assets/images/icons/search.svg" alt="Search"></a>
-        <a href="profile.html?tab=wishlist" class="icon-btn">
-          <img src="assets/images/icons/heart.svg" alt="Wishlist">
-          <span class="cart-count" id="wish-count">0</span>
-        </a>
         <a href="cart.html" class="icon-btn">
           <img src="assets/images/icons/cart.svg" alt="Cart">
           <span class="cart-count" id="cart-count">0</span>
@@ -158,7 +152,6 @@ function showHeader(activePage) {
     </div>`;
 
   updateCartCount();
-  updateWishCount();
 }
 
 // Show the number of items on the cart icon
@@ -167,15 +160,6 @@ function updateCartCount() {
   if (countElement) {
     countElement.textContent = getCartCount();
     countElement.hidden = getCartCount() === 0; // no "0" bubble
-  }
-}
-
-// Show the number of products on the heart (wishlist) icon
-function updateWishCount() {
-  const countElement = document.getElementById("wish-count");
-  if (countElement) {
-    countElement.textContent = getWishlist().length;
-    countElement.hidden = getWishlist().length === 0;
   }
 }
 
@@ -246,36 +230,18 @@ function showFooter() {
 
 /* -------------------------- PRODUCT CARD -------------------------- */
 
-// Returns the HTML text of the heart button.
-// data-wish-id lets us update every heart of the same product at once.
-// aria-pressed tells screen readers if it is saved.
-function createWishButton(product, extraClass) {
-  const saved = isInWishlist(product.id);
-  let classes = "wish-btn";
-  if (extraClass) {
-    classes += " " + extraClass;
-  }
-  if (saved) {
-    classes += " saved";
-  }
-  return `<button type="button" class="${classes}" data-wish-id="${product.id}"
-    onclick="handleWishlist(${product.id}, this)" aria-pressed="${saved}"
-    aria-label="Save ${product.title} to wishlist">${saved ? "♥" : "♡"}</button>`;
-}
-
 // Returns the HTML text of one product card.
 // Use it like: grid.innerHTML += createProductCard(product);
 function createProductCard(product) {
   return `
     <article class="card">
-      <!-- picture, category pill and heart are layered on top of each other -->
+      <!-- the category pill is layered on top of the picture -->
       <div class="card-media">
         <!-- the title link below is the one for keyboards and screen readers -->
         <a href="product.html?id=${product.id}" tabindex="-1" aria-hidden="true">
           <img src="${product.image}" alt="${product.alt}" class="card-img">
         </a>
         <p class="card-category">${getCategoryLabel(product.category)}</p>
-        ${createWishButton(product)}
       </div>
       <a href="product.html?id=${product.id}" class="card-link">
         <h3 class="card-title">${product.title}</h3>
@@ -292,32 +258,6 @@ function handleAddToCart(id) {
   const product = getProductById(id);
   showMessage(product.title + " added to cart.");
 }
-
-// Called by every heart button. "button" is the heart that was clicked
-// (we pass it with  onclick="handleWishlist(3, this)").
-function handleWishlist(id, button) {
-  const added = toggleWishlist(id); // from store.js
-  const product = getProductById(id);
-
-  // The same product can be on the page twice, so update all its hearts
-  for (const heart of document.querySelectorAll(`[data-wish-id="${id}"]`)) {
-    heart.textContent = added ? "♥" : "♡";
-    heart.classList.toggle("saved", added);
-    heart.setAttribute("aria-pressed", added);
-  }
-
-  if (added) {
-    showMessage(product.title + " saved to your wishlist.");
-  } else {
-    showMessage(product.title + " removed from your wishlist.");
-  }
-
-  // On the profile page, redraw the wishlist so the removed card disappears
-  if (currentPage === "profile") {
-    showWishlist(); // from pages/profile.js
-  }
-}
-
 
 /* ----------------------- MESSAGE (TOAST) ----------------------- */
 

@@ -8,7 +8,6 @@
 
    What we save:
      "zenex_cart"     [ { id: 1, qty: 2 }, ... ]
-     "zenex_wishlist" [ 3, 7, 12 ]   (just the product ids)
      "zenex_users"    [ { name, email, password, phone, address }, ... ]   (demo only!)
      "zenex_session"  the email of the logged-in user
      "zenex_orders"   [ { orderId, email, date, items, total, ... }, ... ]
@@ -103,56 +102,6 @@ function getCartTotal() {
     total = total + item.subtotal;
   }
   return total;
-}
-
-
-/* --------------------------- WISHLIST --------------------------- */
-// Works like the cart: saved in this browser, no login needed.
-
-// Get the wishlist: an array of product ids, e.g. [3, 7, 12]
-function getWishlist() {
-  const text = localStorage.getItem("zenex_wishlist");
-  if (text === null) {
-    return [];
-  }
-  return JSON.parse(text);
-}
-
-function saveWishlist(wishlist) {
-  localStorage.setItem("zenex_wishlist", JSON.stringify(wishlist));
-  updateWishCount(); // from layout.js
-}
-
-// Is this product in the wishlist? (true / false)
-function isInWishlist(id) {
-  return getWishlist().includes(id);
-}
-
-// Add the product if it is not in the wishlist, remove it if it is.
-// Returns true if it was added, false if it was removed.
-function toggleWishlist(id) {
-  const wishlist = getWishlist();
-
-  if (wishlist.includes(id)) {
-    saveWishlist(wishlist.filter((itemId) => itemId !== id));
-    return false;
-  }
-
-  wishlist.push(id);
-  saveWishlist(wishlist);
-  return true;
-}
-
-// The wishlist as full product objects (for showing cards)
-function getWishlistProducts() {
-  const products = [];
-  for (const id of getWishlist()) {
-    const product = getProductById(id); // from data.js
-    if (product) {
-      products.push(product);
-    }
-  }
-  return products;
 }
 
 
