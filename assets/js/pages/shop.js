@@ -54,12 +54,10 @@ function markChip() {
 function chooseCategory(category) {
   selectedCategory = category;
 
-  // Keep the address and the menu in step, so the page can be shared or reloaded
+  // Highlight the chosen category in the header menu too
   if (category === "all") {
-    history.replaceState(null, "", "shop.html");
     showHeader("shop");
   } else {
-    history.replaceState(null, "", "shop.html?cat=" + category);
     showHeader(category);
   }
 

@@ -121,7 +121,8 @@ The browser does the rest: Escape closes it and the Tab key stays inside.
 | `aria-pressed="true"` | This on/off button is on |
 | `aria-expanded="true"` | The menu this button controls is open |
 | `aria-current="page"` | This link is the page you are on |
-| `aria-invalid` + `aria-describedby` | This field is wrong, and this is the error text |
+| `aria-invalid="true"` | What the user typed in this field is wrong |
+| `aria-describedby="id"` | The text with this `id` is a hint for the field |
 | `role="status"` | Read new text in this box out loud |
 
 ---

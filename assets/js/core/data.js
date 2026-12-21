@@ -3,9 +3,8 @@
    Owner: Bou Kolheng
    --------------------------------------------------------------------------
    Product shape:
-     { id, title, category, price, stock, image, alt, description }
-   stock is how many are left. 0 = out of stock (the card shows "Notify me").
-   category is one of: "electronics" | "fashion" | "home" | "accessories" | "work-shop"
+     { id, title, category, price, image, alt, description }
+   category is one of: "electronics" | "fashion" | "home" | "accessories"
    ("All" is a filter option on the shop page, not a category.)
 
    Images point to category placeholders for now. Put real photos in
@@ -38,7 +37,6 @@ const CATEGORIES = [
     label: "Accessories",
     heroImage: "assets/images/hero/harper-sunday-uRuF9ABj0NY-unsplash.jpg",
   },
-  { id: "work-shop", label: "Work Shop", heroImage: "#" },
 ];
 
 const PRODUCTS = [
@@ -48,7 +46,6 @@ const PRODUCTS = [
     title: "Wireless Earbuds",
     category: "electronics",
     price: 39.99,
-    stock: 1,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Pair of white wireless earbuds in an open charging case",
     description:
@@ -59,7 +56,6 @@ const PRODUCTS = [
     title: "Portable Power Bank",
     category: "electronics",
     price: 24.5,
-    stock: 10,
     image: "assets/images/products/PortablePowerBank.jpg",
     alt: "Slim black 10,000 mAh power bank with a USB-C cable",
     description:
@@ -70,7 +66,6 @@ const PRODUCTS = [
     title: "Smart Watch",
     category: "electronics",
     price: 59.0,
-    stock: 0,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Black smart watch showing step count on its screen",
     description:
@@ -81,7 +76,6 @@ const PRODUCTS = [
     title: "Bluetooth Speaker",
     category: "electronics",
     price: 32.0,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-electronics.svg",
     alt: "Small round blue Bluetooth speaker",
     description:
@@ -92,7 +86,6 @@ const PRODUCTS = [
     title: "Wireless Mouse",
     category: "electronics",
     price: 17.99,
-    stock: 10,
     image: "assets/images/products/OIP.jpg",
     alt: "Black wireless computer mouse",
     description:
@@ -105,7 +98,6 @@ const PRODUCTS = [
     title: "Classic Cotton T-Shirt",
     category: "fashion",
     price: 12.99,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Folded plain white cotton t-shirt",
     description:
@@ -116,7 +108,6 @@ const PRODUCTS = [
     title: "Denim Jacket",
     category: "fashion",
     price: 45.0,
-    stock: 10,
     image: "assets/images/products/PortablePowerBank.jpg",
     alt: "Light blue denim jacket on a hanger",
     description:
@@ -127,7 +118,6 @@ const PRODUCTS = [
     title: "Everyday Sneakers",
     category: "fashion",
     price: 49.99,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Pair of white low-top sneakers",
     description:
@@ -138,7 +128,6 @@ const PRODUCTS = [
     title: "Hooded Sweatshirt",
     category: "fashion",
     price: 29.5,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Grey hooded sweatshirt with a front pocket",
     description:
@@ -149,7 +138,6 @@ const PRODUCTS = [
     title: "Baseball Cap",
     category: "fashion",
     price: 11.5,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-fashion.svg",
     alt: "Plain navy baseball cap",
     description:
@@ -162,7 +150,6 @@ const PRODUCTS = [
     title: "Ceramic Mug Set",
     category: "home",
     price: 18.0,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Set of four matte ceramic mugs in pastel colours",
     description:
@@ -173,7 +160,6 @@ const PRODUCTS = [
     title: "LED Desk Lamp",
     category: "home",
     price: 27.99,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "White adjustable LED desk lamp",
     description:
@@ -184,7 +170,6 @@ const PRODUCTS = [
     title: "Cotton Bath Towel",
     category: "home",
     price: 14.5,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Rolled soft beige bath towel",
     description:
@@ -195,7 +180,6 @@ const PRODUCTS = [
     title: "Storage Basket",
     category: "home",
     price: 16.0,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Woven storage basket with handles",
     description:
@@ -206,7 +190,6 @@ const PRODUCTS = [
     title: "Scented Candle",
     category: "home",
     price: 9.99,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-home.svg",
     alt: "Scented candle in a glass jar",
     description:
@@ -219,7 +202,6 @@ const PRODUCTS = [
     title: "Canvas Backpack",
     category: "accessories",
     price: 34.99,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Olive green canvas backpack",
     description:
@@ -230,7 +212,6 @@ const PRODUCTS = [
     title: "Polarized Sunglasses",
     category: "accessories",
     price: 22.0,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Black polarized sunglasses",
     description:
@@ -241,7 +222,6 @@ const PRODUCTS = [
     title: "Leather Wallet",
     category: "accessories",
     price: 19.99,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Brown bifold leather wallet",
     description:
@@ -252,7 +232,6 @@ const PRODUCTS = [
     title: "Stainless Water Bottle",
     category: "accessories",
     price: 15.5,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Matte black stainless steel water bottle",
     description:
@@ -263,55 +242,10 @@ const PRODUCTS = [
     title: "Analog Wristwatch",
     category: "accessories",
     price: 29.0,
-    stock: 10,
     image: "assets/images/placeholders/placeholder-accessories.svg",
     alt: "Wristwatch with a white dial and brown leather strap",
     description:
       "Simple analog watch with a leather strap, easy to read and splash resistant.",
-  },
-
-  /* ---------- Work Shop ---------- */
-  {
-    id: 21,
-    title: "Cordless Drill",
-    category: "work-shop",
-    price: 49.99,
-    stock: 10,
-    image: "assets/images/placeholders/placeholder-work-shop.svg",
-    alt: "Cordless power drill with a battery pack",
-    description:
-      "Rechargeable drill with two speeds and a set of common bits for home repairs.",
-  },
-  {
-    id: 22,
-    title: "Hand Tool Set",
-    category: "work-shop",
-    price: 28.5,
-    stock: 10,
-    image: "assets/images/placeholders/placeholder-work-shop.svg",
-    alt: "Open case with a hammer, pliers and screwdrivers",
-    description:
-      "Everyday kit with a hammer, pliers, screwdrivers and a wrench in a carry case.",
-  },
-  {
-    id: 23,
-    title: "Tape Measure",
-    category: "work-shop",
-    price: 6.99,
-    stock: 10,
-    image: "assets/images/placeholders/placeholder-work-shop.svg",
-    alt: "Yellow retractable tape measure",
-    description: "5 metre tape measure with a locking button and a belt clip.",
-  },
-  {
-    id: 24,
-    title: "Safety Gloves",
-    category: "work-shop",
-    price: 8.5,
-    stock: 10,
-    image: "assets/images/placeholders/placeholder-work-shop.svg",
-    alt: "Pair of grey work gloves with coated palms",
-    description: "Breathable work gloves with a coated palm for a firm grip.",
   },
 ];
 

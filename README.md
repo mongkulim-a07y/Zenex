@@ -66,7 +66,7 @@ All scripts share the same variables, so two files must not create the same name
 - Orders: `placeOrder(name, email, address)` saves the order, empties the cart and returns the order. `getOrders(email)` returns that user's orders, newest first.
 - `isValidEmail(email)`, `isValidPhone(phone)`
 
-**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text, includes the ♡ wishlist button), `handleAddToCart(id)`, `handleWishlist(id, button)`, `createWishButton(product)`, `formatPrice(price)`, `formatDate(order)`, `escapeHTML(text)` (use it on anything the user typed), `setFieldError(inputId, message)`, `checkFields([[inputId, message], ...])`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
+**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text, includes the ♡ wishlist button), `handleAddToCart(id)`, `handleWishlist(id, button)`, `createWishButton(product)`, `formatPrice(price)`, `escapeHTML(text)` (use it on anything the user typed), `setFieldError(inputId, message)`, `checkFields([[inputId, message], ...])`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
 
 **CSS classes:** `.container`, `.page`, `.page-title`, `.section`, `.section-head`, `.btn` + `.btn-primary` / `.btn-outline` / `.btn-white` / `.btn-full`, `.chip` (+ `.active`), `.product-grid`, `.card`, `.form-group`, `.form-error`, `.form-help`, `.hidden-label`, `.empty-box`.
 
