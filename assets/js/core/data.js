@@ -57,6 +57,7 @@ const PRODUCTS = [
     category: "electronics",
     price: 24.5,
     image: "assets/images/products/PortablePowerBank.jpg",
+    alt: "Slim silver power bank",
     description:
       "10,000 mAh slim power bank with USB-C fast charging. Charges a phone about twice.",
   },
