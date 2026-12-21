@@ -47,7 +47,7 @@ const PRODUCTS = [
     category: "electronics",
     price: 39.99,
     image: "assets/images/products/Wireless Earbuds.jpg",
-    alt: "Pair of white wireless earbuds in an open charging case",
+    alt: "Black wireless earbuds with an open charging case",
     description:
       "Bluetooth 5.3 earbuds with 24-hour battery life from the charging case and touch controls.",
   },
@@ -57,7 +57,6 @@ const PRODUCTS = [
     category: "electronics",
     price: 24.5,
     image: "assets/images/products/PortablePowerBank.jpg",
-    alt: "Slim black 10,000 mAh power bank with a USB-C cable",
     description:
       "10,000 mAh slim power bank with USB-C fast charging. Charges a phone about twice.",
   },
@@ -77,7 +76,7 @@ const PRODUCTS = [
     category: "electronics",
     price: 32.0,
     image: "assets/images/products/bluetooth speaker.jpg",
-    alt: "Small round blue Bluetooth speaker",
+    alt: "Black cylinder-shaped Bluetooth speaker",
     description:
       "Compact speaker with rich bass, 12-hour playtime and a splash-proof body.",
   },
@@ -87,7 +86,7 @@ const PRODUCTS = [
     category: "electronics",
     price: 17.99,
     image: "assets/images/products/OIP.jpg",
-    alt: "Black wireless computer mouse",
+    alt: "Light blue wireless mouse with a USB receiver",
     description:
       "Quiet-click wireless mouse with adjustable speed and a battery that lasts for months.",
   },
@@ -99,7 +98,7 @@ const PRODUCTS = [
     category: "fashion",
     price: 12.99,
     image: "assets/images/products/Classic Cotton T-Shirt.jpg",
-    alt: "Folded plain white cotton t-shirt",
+    alt: "Plain beige cotton t-shirt",
     description:
       "Soft 100% cotton t-shirt with a relaxed fit. Easy to pair with anything.",
   },
@@ -129,7 +128,7 @@ const PRODUCTS = [
     category: "fashion",
     price: 29.5,
     image: "assets/images/products/Hooded Sweatshirt.jpg",
-    alt: "Grey hooded sweatshirt with a front pocket",
+    alt: "Dark hooded sweatshirt with a front pocket",
     description:
       "Warm fleece-lined hoodie with a kangaroo pocket and adjustable hood.",
   },
@@ -151,9 +150,9 @@ const PRODUCTS = [
     category: "home",
     price: 18.0,
     image: "assets/images/products/Ceramic Mug Set.jpg",
-    alt: "Set of four matte ceramic mugs in pastel colours",
+    alt: "Two black ceramic mugs with gold lines",
     description:
-      "Set of four 350 ml ceramic mugs. Microwave and dishwasher safe.",
+      "Set of two 350 ml ceramic mugs. Microwave and dishwasher safe.",
   },
   {
     id: 10,
@@ -171,7 +170,7 @@ const PRODUCTS = [
     category: "home",
     price: 14.5,
     image: "assets/images/products/Cotton Bath Towel.jpg",
-    alt: "Rolled soft beige bath towel",
+    alt: "Folded green bath towel",
     description:
       "Large, absorbent and quick-drying cotton towel that stays soft wash after wash.",
   },
@@ -181,7 +180,7 @@ const PRODUCTS = [
     category: "home",
     price: 16.0,
     image: "assets/images/products/Storage Basket.jpg",
-    alt: "Woven storage basket with handles",
+    alt: "Set of three woven storage baskets",
     description:
       "Foldable woven basket for clothes, toys or books. Keeps any room tidy.",
   },
@@ -203,7 +202,7 @@ const PRODUCTS = [
     category: "accessories",
     price: 34.99,
     image: "assets/images/products/Canvas Backpack.jpg",
-    alt: "Olive green canvas backpack",
+    alt: "Brown backpack with straps and buckles",
     description:
       "Durable canvas backpack with a padded 15-inch laptop sleeve and side pockets.",
   },
@@ -243,9 +242,9 @@ const PRODUCTS = [
     category: "accessories",
     price: 29.0,
     image: "assets/images/products/Analog Wristwatch.jpg",
-    alt: "Wristwatch with a white dial and brown leather strap",
+    alt: "Silver wristwatch with a black dial and metal strap",
     description:
-      "Simple analog watch with a leather strap, easy to read and splash resistant.",
+      "Simple analog watch with a metal strap, easy to read and splash resistant.",
   },
 ];
 
