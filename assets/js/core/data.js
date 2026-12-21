@@ -46,7 +46,7 @@ const PRODUCTS = [
     title: "Wireless Earbuds",
     category: "electronics",
     price: 39.99,
-    image: "assets/images/placeholders/placeholder-electronics.svg",
+    image: "assets/images/products/Wireless Earbuds.jpg",
     alt: "Pair of white wireless earbuds in an open charging case",
     description:
       "Bluetooth 5.3 earbuds with 24-hour battery life from the charging case and touch controls.",

@@ -134,7 +134,7 @@ The browser does the rest: Escape closes it and the Tab key stays inside.
 | `position: sticky; top: 0;` | The header stays at the top when you scroll |
 | `position: fixed;` | Stays in the same place on the screen (popup, message) |
 | `grid-area: 1 / 1;` on two items | Both use the same cell, one on top of the other (cart number on the icon) |
-| `justify-self: end;` + `align-self: start;` | Push a grid item into the top-right corner of its cell (heart on a product picture) |
+| `justify-self: end;` + `align-self: start;` | Push a grid item into the top-right corner of its cell (cart number on the icon) |
 | `object-fit: contain;` | Show the whole picture inside its box |
 | `linear-gradient(135deg, #000, #0b1f4d)` | A background that fades from one colour to another |
 | `grid-column: 1 / 3;` | An item that spans from grid line 1 to 3 (2 columns) |

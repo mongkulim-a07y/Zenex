@@ -40,10 +40,7 @@ function showProduct() {
           <p class="form-error" id="qty-error"></p>
         </div>
 
-        <div class="buy-row">
-          <button type="submit" class="btn btn-primary">Add to Cart</button>
-          ${createWishButton(product, "wish-btn-large")}
-        </div>
+        <button type="submit" class="btn btn-primary">Add to Cart</button>
       </form>
     </div>`;
 }
