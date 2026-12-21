@@ -262,7 +262,7 @@
   text-decoration: none;
 }
 
-/* Picture, category pill and heart share one grid cell, so they overlap */
+/* Picture and category pill share one grid cell, so they overlap */
 .card-media {
   display: grid;
   grid-template-columns: 100%;
@@ -278,7 +278,6 @@
   z-index: 1;
   justify-self: start;
   align-self: start;
-  max-width: calc(100% - 48px);   /* never runs under the heart */
   margin: 6px;
   padding: 2px 6px;
   border-radius: 20px;
@@ -314,49 +313,6 @@
   min-height: 44px;
   padding: 8px 4px;
 }
-
-/* Heart (wishlist) button
-   (added by Im Sopheakmongkul for the wishlist) */
-.wish-btn {
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: #ffffff;
-  font-size: 18px;
-  line-height: 1;
-  color: var(--grey);
-  cursor: pointer;
-}
-
-.wish-btn:hover {
-  color: var(--pink);
-}
-
-/* Saved: the circle turns pink */
-.wish-btn.saved {
-  background: var(--pink);
-  color: #ffffff;
-}
-
-/* On a card: top-right corner of the picture */
-.card-media .wish-btn {
-  z-index: 1;
-  justify-self: end;
-  align-self: start;
-  margin: 6px;
-}
-
-/* Bigger heart that sits in a row next to "Add to Cart" (product page).
-   Use both classes: class="wish-btn wish-btn-large" */
-.wish-btn-large {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  border: 1px solid var(--border);
-  font-size: 22px;
-}
-
 
 /* ============ 4. FORMS ============ */
 
@@ -675,8 +631,7 @@ textarea[aria-invalid="true"] {
     padding: 16px;
   }
 
-  .card-category,
-  .card-media .wish-btn {
+  .card-category {
     margin: 8px;
   }
 
