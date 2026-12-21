@@ -108,7 +108,7 @@ const PRODUCTS = [
     title: "Denim Jacket",
     category: "fashion",
     price: 45.0,
-    image: "assets/images/products/PortablePowerBank.jpg",
+    image: "assets/images/products/Denim Jacket.jpg",
     alt: "Light blue denim jacket on a hanger",
     description:
       "Timeless light-wash denim jacket with button front and two chest pockets.",
@@ -150,7 +150,7 @@ const PRODUCTS = [
     title: "Ceramic Mug Set",
     category: "home",
     price: 18.0,
-    image: "assets/images/placeholders/placeholder-home.svg",
+    image: "assets/images/products/Ceramic Mug Set.jpg",
     alt: "Set of four matte ceramic mugs in pastel colours",
     description:
       "Set of four 350 ml ceramic mugs. Microwave and dishwasher safe.",
@@ -160,7 +160,7 @@ const PRODUCTS = [
     title: "LED Desk Lamp",
     category: "home",
     price: 27.99,
-    image: "assets/images/placeholders/placeholder-home.svg",
+    image: "assets/images/products/LED Desk Lamp.jpg",
     alt: "White adjustable LED desk lamp",
     description:
       "Adjustable desk lamp with three colour temperatures and a USB charging port.",
@@ -170,7 +170,7 @@ const PRODUCTS = [
     title: "Cotton Bath Towel",
     category: "home",
     price: 14.5,
-    image: "assets/images/placeholders/placeholder-home.svg",
+    image: "assets/images/products/Cotton Bath Towel.jpg",
     alt: "Rolled soft beige bath towel",
     description:
       "Large, absorbent and quick-drying cotton towel that stays soft wash after wash.",
@@ -180,7 +180,7 @@ const PRODUCTS = [
     title: "Storage Basket",
     category: "home",
     price: 16.0,
-    image: "assets/images/placeholders/placeholder-home.svg",
+    image: "assets/images/products/Storage Basket.jpg",
     alt: "Woven storage basket with handles",
     description:
       "Foldable woven basket for clothes, toys or books. Keeps any room tidy.",
@@ -190,7 +190,7 @@ const PRODUCTS = [
     title: "Scented Candle",
     category: "home",
     price: 9.99,
-    image: "assets/images/placeholders/placeholder-home.svg",
+    image: "assets/images/products/Scented Candle.jpg",
     alt: "Scented candle in a glass jar",
     description:
       "Soy wax candle with a light vanilla scent and about 40 hours of burn time.",
@@ -202,7 +202,7 @@ const PRODUCTS = [
     title: "Canvas Backpack",
     category: "accessories",
     price: 34.99,
-    image: "assets/images/placeholders/placeholder-accessories.svg",
+    image: "assets/images/products/Canvas Backpack.jpg",
     alt: "Olive green canvas backpack",
     description:
       "Durable canvas backpack with a padded 15-inch laptop sleeve and side pockets.",
@@ -212,7 +212,7 @@ const PRODUCTS = [
     title: "Polarized Sunglasses",
     category: "accessories",
     price: 22.0,
-    image: "assets/images/placeholders/placeholder-accessories.svg",
+    image: "assets/images/products/Polarized Sunglasses.jpg",
     alt: "Black polarized sunglasses",
     description:
       "Lightweight frame with polarized UV400 lenses that cut glare outdoors.",
@@ -222,7 +222,7 @@ const PRODUCTS = [
     title: "Leather Wallet",
     category: "accessories",
     price: 19.99,
-    image: "assets/images/placeholders/placeholder-accessories.svg",
+    image: "assets/images/products/Leather Wallet.jpg",
     alt: "Brown bifold leather wallet",
     description:
       "Slim bifold wallet in genuine leather with six card slots and a cash pocket.",
@@ -232,7 +232,7 @@ const PRODUCTS = [
     title: "Stainless Water Bottle",
     category: "accessories",
     price: 15.5,
-    image: "assets/images/placeholders/placeholder-accessories.svg",
+    image: "assets/images/products/Stainless Water Bottle.jpg",
     alt: "Matte black stainless steel water bottle",
     description:
       "Double-wall insulated bottle that keeps drinks cold for 24 hours or hot for 12.",
@@ -242,7 +242,7 @@ const PRODUCTS = [
     title: "Analog Wristwatch",
     category: "accessories",
     price: 29.0,
-    image: "assets/images/placeholders/placeholder-accessories.svg",
+    image: "assets/images/products/Analog Wristwatch.jpg",
     alt: "Wristwatch with a white dial and brown leather strap",
     description:
       "Simple analog watch with a leather strap, easy to read and splash resistant.",
