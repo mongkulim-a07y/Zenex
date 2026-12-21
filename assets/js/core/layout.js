@@ -8,7 +8,6 @@
 
    Functions you can use on any page:
      formatPrice(12.5)            -> "$12.50"
-     formatDate(order)            -> "6 Dec 2026, 14:30"
      escapeHTML(text)             -> use on anything the user typed
      setFieldError(id, message)   -> error under one form field
      checkFields(list)            -> check several fields at once
@@ -28,12 +27,6 @@ function formatPrice(price) {
   return "$" + price.toFixed(2);
 }
 
-// The order ID is "ZX-" + the time it was made, so we read the date from it
-function formatDate(order) {
-  const time = new Date(Number(order.orderId.slice(3)));
-  return time.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-}
-
 // Turn < > & " into harmless text, so a name like "<b>" is shown as typed
 function escapeHTML(text) {
   return String(text)
@@ -48,21 +41,17 @@ function escapeHTML(text) {
 
 // Show (or clear, with "") the error of one field.
 // The field needs a <p class="form-error" id="FIELDID-error"> under it.
-// aria-invalid and aria-describedby let screen readers hear the error.
+// aria-invalid tells screen readers that the field is wrong.
 function setFieldError(inputId, message) {
   const input = document.getElementById(inputId);
   const errorId = inputId + "-error";
   document.getElementById(errorId).textContent = message;
 
-  // data-help="..." is the id of a grey hint that belongs to the field
-  let described = input.dataset.help || "";
   if (message !== "") {
     input.setAttribute("aria-invalid", "true");
-    described = errorId + " " + described;
   } else {
     input.removeAttribute("aria-invalid");
   }
-  input.setAttribute("aria-describedby", described.trim());
 }
 
 // checks is a list of [inputId, message], message "" means the field is OK.
@@ -123,21 +112,11 @@ function showHeader(activePage) {
     pillCurrent = ` aria-current="page"`;
   }
 
-  // Account: guest -> person icon, logged in -> first letter + small menu
+  // Account: guest -> person icon, logged in -> first letter (link to profile)
   let account = "";
   if (user) {
     const letter = escapeHTML(user.name.charAt(0).toUpperCase());
-    account = `
-      <button class="avatar avatar-user" id="account-btn" onclick="toggleAccountMenu()"
-              aria-label="Account menu" aria-expanded="false" aria-controls="account-menu">${letter}</button>
-      <div class="account-menu" id="account-menu">
-        <p class="account-name">${escapeHTML(user.name)}</p>
-        <p class="account-email">${escapeHTML(user.email)}</p>
-        <a href="profile.html">My profile</a>
-        <a href="profile.html?tab=wishlist">Wishlist</a>
-        <a href="history.html">Purchase history</a>
-        <button onclick="logoutUser()">Log out</button>
-      </div>`;
+    account = `<a href="profile.html" class="avatar avatar-user" aria-label="My profile">${letter}</a>`;
   } else {
     account = `
       <button class="avatar" onclick="openLoginPopup()" aria-label="Log in or sign up">
@@ -206,35 +185,6 @@ function toggleMenu() {
   const isOpen = document.getElementById("nav").classList.toggle("open");
   document.getElementById("menu-btn").setAttribute("aria-expanded", isOpen);
 }
-
-// Logged in: open / close the small account menu under the avatar
-function toggleAccountMenu() {
-  const menu = document.getElementById("account-menu");
-  const isOpen = menu.style.display !== "block";
-  if (isOpen) {
-    menu.style.display = "block";
-  } else {
-    menu.style.display = "none";
-  }
-  document.getElementById("account-btn").setAttribute("aria-expanded", isOpen);
-}
-
-// Escape closes an open menu and goes back to its button
-document.addEventListener("keydown", function (event) {
-  if (event.key !== "Escape") {
-    return;
-  }
-  const nav = document.getElementById("nav");
-  if (nav && nav.classList.contains("open")) {
-    toggleMenu();
-    document.getElementById("menu-btn").focus();
-  }
-  const menu = document.getElementById("account-menu");
-  if (menu && menu.style.display === "block") {
-    toggleAccountMenu();
-    document.getElementById("account-btn").focus();
-  }
-});
 
 function logoutUser() {
   logout();                // from store.js
@@ -316,20 +266,8 @@ function createWishButton(product, extraClass) {
 // Returns the HTML text of one product card.
 // Use it like: grid.innerHTML += createProductCard(product);
 function createProductCard(product) {
-  // stock 0 = out of stock: the card is faded and the button becomes "Notify me"
-  const inStock = product.stock > 0;
-
-  let stockLine = `<p class="card-stock in-stock">In stock</p>`;
-  let button = `<button class="btn btn-outline btn-full" onclick="handleAddToCart(${product.id})"
-              aria-label="Add to Cart: ${product.title}">Add to Cart</button>`;
-  if (!inStock) {
-    stockLine = `<p class="card-stock">Out of stock</p>`;
-    button = `<button class="btn btn-outline btn-full" onclick="handleNotify(this)"
-              aria-label="Notify me when ${product.title} is back"><img src="assets/images/icons/bell.svg" alt="" class="btn-icon"> Notify me</button>`;
-  }
-
   return `
-    <article class="card${inStock ? "" : " out-of-stock"}">
+    <article class="card">
       <!-- picture, category pill and heart are layered on top of each other -->
       <div class="card-media">
         <!-- the title link below is the one for keyboards and screen readers -->
@@ -343,15 +281,9 @@ function createProductCard(product) {
         <h3 class="card-title">${product.title}</h3>
       </a>
       <p class="card-price">${formatPrice(product.price)}</p>
-      ${stockLine}
-      ${button}
+      <button class="btn btn-outline btn-full" onclick="handleAddToCart(${product.id})"
+              aria-label="Add to Cart: ${product.title}">Add to Cart</button>
     </article>`;
-}
-
-// "Notify me" button on an out-of-stock card (demo: nothing is sent)
-function handleNotify(button) {
-  button.textContent = "We'll notify you";
-  button.disabled = true;
 }
 
 // Called by every "Add to Cart" button on the product cards
@@ -380,14 +312,9 @@ function handleWishlist(id, button) {
     showMessage(product.title + " removed from your wishlist.");
   }
 
-  // On the profile page, redraw the wishlist so the removed card disappears,
-  // then give the keyboard focus a new place to be
+  // On the profile page, redraw the wishlist so the removed card disappears
   if (currentPage === "profile") {
     showWishlist(); // from pages/profile.js
-    const next = document.querySelector("#wish-grid .wish-btn, #wish-grid .empty-box a");
-    if (next) {
-      next.focus();
-    }
   }
 }
 

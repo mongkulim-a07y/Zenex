@@ -130,19 +130,10 @@
 }
 
 /* Round account button */
-/* A column only as big as the avatar: the menu hangs out below it,
-   lined up with the right edge */
 .account {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
   width: 40px;
   height: 40px;
   margin-left: 4px;
-}
-
-.account > * {
-  flex-shrink: 0;
 }
 
 .avatar {
@@ -154,6 +145,7 @@
   border: none;
   border-radius: 50%;
   background: var(--border);
+  text-decoration: none;
   cursor: pointer;
 }
 
@@ -166,48 +158,6 @@
   background: var(--primary);
   color: #ffffff;
   font-weight: 600;
-}
-
-/* Small menu under the avatar (hidden until clicked) */
-.account-menu {
-  display: none;
-  width: 220px;
-  margin-top: 8px;
-  padding: 16px;
-  background: #ffffff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.08);
-}
-
-.account-name {
-  font-weight: 600;
-}
-
-.account-email {
-  margin-bottom: 8px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  font-size: 13px;
-  color: var(--grey);
-}
-
-.account-menu a,
-.account-menu button {
-  display: block;
-  width: 100%;
-  padding: 8px 0;
-  border: none;
-  background: none;
-  text-align: left;
-  color: var(--ink);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.account-menu a:hover,
-.account-menu button:hover {
-  color: var(--accent);
 }
 
 /* ☰ button (phones only) */
@@ -355,62 +305,14 @@
 }
 
 .card-price {
-  margin: 8px 0 4px;
+  margin: 8px 0 16px;
   font-size: 18px;
   font-weight: 600;
-}
-
-/* Stock line: a coloured dot, then the text. Red by default, green if .in-stock.
-   Both states are one line, so the cards keep the same height. */
-.card-stock {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-bottom: 16px;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--grey);
-}
-
-.card-stock::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #e24b4a;
-}
-
-.card-stock.in-stock::before {
-  background: #1d9e75;
-}
-
-/* Out of stock: faded picture, grey name and price */
-.out-of-stock .card-img {
-  opacity: 0.45;
-}
-
-.out-of-stock .card-title,
-.out-of-stock .card-price {
-  color: #999999;
 }
 
 .card .btn {
   min-height: 44px;
   padding: 8px 4px;
-}
-
-/* Small icon inside a button (the bell on "Notify me") */
-.btn-icon {
-  display: inline-block;   /* images are block by default: this keeps it on the text line */
-  width: 16px;
-  height: 16px;
-  margin-right: 4px;
-  vertical-align: -3px;
-}
-
-/* The button turns dark on hover, so the black icon turns white */
-.btn:hover .btn-icon {
-  filter: invert(1);
 }
 
 /* Heart (wishlist) button
@@ -829,7 +731,7 @@ textarea[aria-invalid="true"] {
   }
 }
 
-/* Smaller laptops: 5 categories need a tighter menu to stay on one line */
+/* Smaller laptops: the menu needs to be tighter to stay on one line */
 @media (min-width: 1024px) and (max-width: 1439px) {
   .logo {
     margin-right: 0;

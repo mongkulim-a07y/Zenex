@@ -79,19 +79,6 @@
   cursor: default;
 }
 
-/* "... removed. Undo" */
-.undo-box {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-  padding: 12px 16px;
-  border-radius: var(--radius);
-  background: var(--light-bg);
-}
-
 .qty-number {
   min-width: 24px;
   text-align: center;

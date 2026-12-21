@@ -48,7 +48,7 @@ function showHistory() {
         <div class="order-head">
           <div>
             <h2 class="order-id">${order.orderId}</h2>
-            <p class="order-date">${formatDate(order)}</p>
+            <p class="order-date">${order.date}</p>
           </div>
           <p class="order-total">${formatPrice(order.total)}</p>
         </div>
