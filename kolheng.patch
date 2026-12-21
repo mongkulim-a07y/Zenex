@@ -1,0 +1,302 @@
+diff --git a/README.md b/README.md
+index 4f11956..c86aa09 100644
+--- a/README.md
++++ b/README.md
+@@ -66,7 +66,7 @@ All scripts share the same variables, so two files must not create the same name
+ - Orders: `placeOrder(name, email, address)` saves the order, empties the cart and returns the order. `getOrders(email)` returns that user's orders, newest first.
+ - `isValidEmail(email)`, `isValidPhone(phone)`
+ 
+-**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text, includes the ♡ wishlist button), `handleAddToCart(id)`, `handleWishlist(id, button)`, `createWishButton(product)`, `formatPrice(price)`, `formatDate(order)`, `escapeHTML(text)` (use it on anything the user typed), `setFieldError(inputId, message)`, `checkFields([[inputId, message], ...])`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
++**Layout (`layout.js`):** `showHeader(page)`, `showFooter()`, `createProductCard(product)` (HTML text, includes the ♡ wishlist button), `handleAddToCart(id)`, `handleWishlist(id, button)`, `createWishButton(product)`, `formatPrice(price)`, `escapeHTML(text)` (use it on anything the user typed), `setFieldError(inputId, message)`, `checkFields([[inputId, message], ...])`, `showMessage(text)`, `openLoginPopup(afterLogin)`, `updateCartCount()`.
+ 
+ **CSS classes:** `.container`, `.page`, `.page-title`, `.section`, `.section-head`, `.btn` + `.btn-primary` / `.btn-outline` / `.btn-white` / `.btn-full`, `.chip` (+ `.active`), `.product-grid`, `.card`, `.form-group`, `.form-error`, `.form-help`, `.hidden-label`, `.empty-box`.
+ 
+diff --git a/assets/images/placeholders/placeholder-work-shop.svg b/assets/images/placeholders/placeholder-work-shop.svg
+deleted file mode 100644
+index fd53c93..0000000
+--- a/assets/images/placeholders/placeholder-work-shop.svg
++++ /dev/null
+@@ -1,6 +0,0 @@
+-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Work Shop placeholder image">
+-  <rect width="800" height="600" fill="#eae7f0"/>
+-  <circle cx="400" cy="260" r="90" fill="none" stroke="#57534e" stroke-width="10" opacity="0.35"/>
+-  <text x="400" y="440" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="44" font-weight="700" fill="#57534e">Work Shop</text>
+-  <text x="400" y="490" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="24" fill="#57534e" opacity="0.7">Replace with product photo</text>
+-</svg>
+diff --git a/assets/js/core/data.js b/assets/js/core/data.js
+index 34ac8b9..dd967fb 100644
+--- a/assets/js/core/data.js
++++ b/assets/js/core/data.js
+@@ -3,9 +3,8 @@
+    Owner: Bou Kolheng
+    --------------------------------------------------------------------------
+    Product shape:
+-     { id, title, category, price, stock, image, alt, description }
+-   stock is how many are left. 0 = out of stock (the card shows "Notify me").
+-   category is one of: "electronics" | "fashion" | "home" | "accessories" | "work-shop"
++     { id, title, category, price, image, alt, description }
++   category is one of: "electronics" | "fashion" | "home" | "accessories"
+    ("All" is a filter option on the shop page, not a category.)
+ 
+    Images point to category placeholders for now. Put real photos in
+@@ -38,7 +37,6 @@ const CATEGORIES = [
+     label: "Accessories",
+     heroImage: "assets/images/hero/harper-sunday-uRuF9ABj0NY-unsplash.jpg",
+   },
+-  { id: "work-shop", label: "Work Shop", heroImage: "#" },
+ ];
+ 
+ const PRODUCTS = [
+@@ -48,7 +46,6 @@ const PRODUCTS = [
+     title: "Wireless Earbuds",
+     category: "electronics",
+     price: 39.99,
+-    stock: 1,
+     image: "assets/images/placeholders/placeholder-electronics.svg",
+     alt: "Pair of white wireless earbuds in an open charging case",
+     description:
+@@ -59,7 +56,6 @@ const PRODUCTS = [
+     title: "Portable Power Bank",
+     category: "electronics",
+     price: 24.5,
+-    stock: 10,
+     image: "assets/images/products/PortablePowerBank.jpg",
+     alt: "Slim black 10,000 mAh power bank with a USB-C cable",
+     description:
+@@ -70,7 +66,6 @@ const PRODUCTS = [
+     title: "Smart Watch",
+     category: "electronics",
+     price: 59.0,
+-    stock: 0,
+     image: "assets/images/placeholders/placeholder-electronics.svg",
+     alt: "Black smart watch showing step count on its screen",
+     description:
+@@ -81,7 +76,6 @@ const PRODUCTS = [
+     title: "Bluetooth Speaker",
+     category: "electronics",
+     price: 32.0,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-electronics.svg",
+     alt: "Small round blue Bluetooth speaker",
+     description:
+@@ -92,7 +86,6 @@ const PRODUCTS = [
+     title: "Wireless Mouse",
+     category: "electronics",
+     price: 17.99,
+-    stock: 10,
+     image: "assets/images/products/OIP.jpg",
+     alt: "Black wireless computer mouse",
+     description:
+@@ -105,7 +98,6 @@ const PRODUCTS = [
+     title: "Classic Cotton T-Shirt",
+     category: "fashion",
+     price: 12.99,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-fashion.svg",
+     alt: "Folded plain white cotton t-shirt",
+     description:
+@@ -116,7 +108,6 @@ const PRODUCTS = [
+     title: "Denim Jacket",
+     category: "fashion",
+     price: 45.0,
+-    stock: 10,
+     image: "assets/images/products/PortablePowerBank.jpg",
+     alt: "Light blue denim jacket on a hanger",
+     description:
+@@ -127,7 +118,6 @@ const PRODUCTS = [
+     title: "Everyday Sneakers",
+     category: "fashion",
+     price: 49.99,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-fashion.svg",
+     alt: "Pair of white low-top sneakers",
+     description:
+@@ -138,7 +128,6 @@ const PRODUCTS = [
+     title: "Hooded Sweatshirt",
+     category: "fashion",
+     price: 29.5,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-fashion.svg",
+     alt: "Grey hooded sweatshirt with a front pocket",
+     description:
+@@ -149,7 +138,6 @@ const PRODUCTS = [
+     title: "Baseball Cap",
+     category: "fashion",
+     price: 11.5,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-fashion.svg",
+     alt: "Plain navy baseball cap",
+     description:
+@@ -162,7 +150,6 @@ const PRODUCTS = [
+     title: "Ceramic Mug Set",
+     category: "home",
+     price: 18.0,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-home.svg",
+     alt: "Set of four matte ceramic mugs in pastel colours",
+     description:
+@@ -173,7 +160,6 @@ const PRODUCTS = [
+     title: "LED Desk Lamp",
+     category: "home",
+     price: 27.99,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-home.svg",
+     alt: "White adjustable LED desk lamp",
+     description:
+@@ -184,7 +170,6 @@ const PRODUCTS = [
+     title: "Cotton Bath Towel",
+     category: "home",
+     price: 14.5,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-home.svg",
+     alt: "Rolled soft beige bath towel",
+     description:
+@@ -195,7 +180,6 @@ const PRODUCTS = [
+     title: "Storage Basket",
+     category: "home",
+     price: 16.0,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-home.svg",
+     alt: "Woven storage basket with handles",
+     description:
+@@ -206,7 +190,6 @@ const PRODUCTS = [
+     title: "Scented Candle",
+     category: "home",
+     price: 9.99,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-home.svg",
+     alt: "Scented candle in a glass jar",
+     description:
+@@ -219,7 +202,6 @@ const PRODUCTS = [
+     title: "Canvas Backpack",
+     category: "accessories",
+     price: 34.99,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-accessories.svg",
+     alt: "Olive green canvas backpack",
+     description:
+@@ -230,7 +212,6 @@ const PRODUCTS = [
+     title: "Polarized Sunglasses",
+     category: "accessories",
+     price: 22.0,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-accessories.svg",
+     alt: "Black polarized sunglasses",
+     description:
+@@ -241,7 +222,6 @@ const PRODUCTS = [
+     title: "Leather Wallet",
+     category: "accessories",
+     price: 19.99,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-accessories.svg",
+     alt: "Brown bifold leather wallet",
+     description:
+@@ -252,7 +232,6 @@ const PRODUCTS = [
+     title: "Stainless Water Bottle",
+     category: "accessories",
+     price: 15.5,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-accessories.svg",
+     alt: "Matte black stainless steel water bottle",
+     description:
+@@ -263,56 +242,11 @@ const PRODUCTS = [
+     title: "Analog Wristwatch",
+     category: "accessories",
+     price: 29.0,
+-    stock: 10,
+     image: "assets/images/placeholders/placeholder-accessories.svg",
+     alt: "Wristwatch with a white dial and brown leather strap",
+     description:
+       "Simple analog watch with a leather strap, easy to read and splash resistant.",
+   },
+-
+-  /* ---------- Work Shop ---------- */
+-  {
+-    id: 21,
+-    title: "Cordless Drill",
+-    category: "work-shop",
+-    price: 49.99,
+-    stock: 10,
+-    image: "assets/images/placeholders/placeholder-work-shop.svg",
+-    alt: "Cordless power drill with a battery pack",
+-    description:
+-      "Rechargeable drill with two speeds and a set of common bits for home repairs.",
+-  },
+-  {
+-    id: 22,
+-    title: "Hand Tool Set",
+-    category: "work-shop",
+-    price: 28.5,
+-    stock: 10,
+-    image: "assets/images/placeholders/placeholder-work-shop.svg",
+-    alt: "Open case with a hammer, pliers and screwdrivers",
+-    description:
+-      "Everyday kit with a hammer, pliers, screwdrivers and a wrench in a carry case.",
+-  },
+-  {
+-    id: 23,
+-    title: "Tape Measure",
+-    category: "work-shop",
+-    price: 6.99,
+-    stock: 10,
+-    image: "assets/images/placeholders/placeholder-work-shop.svg",
+-    alt: "Yellow retractable tape measure",
+-    description: "5 metre tape measure with a locking button and a belt clip.",
+-  },
+-  {
+-    id: 24,
+-    title: "Safety Gloves",
+-    category: "work-shop",
+-    price: 8.5,
+-    stock: 10,
+-    image: "assets/images/placeholders/placeholder-work-shop.svg",
+-    alt: "Pair of grey work gloves with coated palms",
+-    description: "Breathable work gloves with a coated palm for a firm grip.",
+-  },
+ ];
+ 
+ // Find a product by its id, e.g. getProductById(3) -> the Smart Watch object
+diff --git a/assets/js/pages/shop.js b/assets/js/pages/shop.js
+index e0cb538..633d52e 100644
+--- a/assets/js/pages/shop.js
++++ b/assets/js/pages/shop.js
+@@ -54,12 +54,10 @@ function markChip() {
+ function chooseCategory(category) {
+   selectedCategory = category;
+ 
+-  // Keep the address and the menu in step, so the page can be shared or reloaded
++  // Highlight the chosen category in the header menu too
+   if (category === "all") {
+-    history.replaceState(null, "", "shop.html");
+     showHeader("shop");
+   } else {
+-    history.replaceState(null, "", "shop.html?cat=" + category);
+     showHeader(category);
+   }
+ 
+diff --git a/docs/LEARN.md b/docs/LEARN.md
+index a9248bd..0e51efd 100644
+--- a/docs/LEARN.md
++++ b/docs/LEARN.md
+@@ -121,7 +121,8 @@ The browser does the rest: Escape closes it and the Tab key stays inside.
+ | `aria-pressed="true"` | This on/off button is on |
+ | `aria-expanded="true"` | The menu this button controls is open |
+ | `aria-current="page"` | This link is the page you are on |
+-| `aria-invalid` + `aria-describedby` | This field is wrong, and this is the error text |
++| `aria-invalid="true"` | What the user typed in this field is wrong |
++| `aria-describedby="id"` | The text with this `id` is a hint for the field |
+ | `role="status"` | Read new text in this box out loud |
+ 
+ ---
+diff --git a/shop.html b/shop.html
+index 3a4c15b..65ba827 100644
+--- a/shop.html
++++ b/shop.html
+@@ -27,7 +27,6 @@
+         <button class="chip" id="chip-fashion" onclick="chooseCategory('fashion')">Fashion</button>
+         <button class="chip" id="chip-home" onclick="chooseCategory('home')">Home Essentials</button>
+         <button class="chip" id="chip-accessories" onclick="chooseCategory('accessories')">Accessories</button>
+-        <button class="chip" id="chip-work-shop" onclick="chooseCategory('work-shop')">Work Shop</button>
+       </div>
+     </section>
+ 

@@ -66,7 +66,7 @@ const PRODUCTS = [
     title: "Smart Watch",
     category: "electronics",
     price: 59.0,
-    image: "assets/images/placeholders/placeholder-electronics.svg",
+    image: "assets/images/products/Smart Watch.jpg",
     alt: "Black smart watch showing step count on its screen",
     description:
       "Tracks steps, heart rate and sleep, and shows phone notifications. Water resistant.",
@@ -76,7 +76,7 @@ const PRODUCTS = [
     title: "Bluetooth Speaker",
     category: "electronics",
     price: 32.0,
-    image: "assets/images/placeholders/placeholder-electronics.svg",
+    image: "assets/images/products/bluetooth speaker.jpg",
     alt: "Small round blue Bluetooth speaker",
     description:
       "Compact speaker with rich bass, 12-hour playtime and a splash-proof body.",
@@ -98,7 +98,7 @@ const PRODUCTS = [
     title: "Classic Cotton T-Shirt",
     category: "fashion",
     price: 12.99,
-    image: "assets/images/placeholders/placeholder-fashion.svg",
+    image: "assets/images/products/Classic Cotton T-Shirt.jpg",
     alt: "Folded plain white cotton t-shirt",
     description:
       "Soft 100% cotton t-shirt with a relaxed fit. Easy to pair with anything.",
@@ -118,7 +118,7 @@ const PRODUCTS = [
     title: "Everyday Sneakers",
     category: "fashion",
     price: 49.99,
-    image: "assets/images/placeholders/placeholder-fashion.svg",
+    image: "assets/images/products/Everyday Sneakers.jpg",
     alt: "Pair of white low-top sneakers",
     description:
       "Lightweight low-top sneakers with a cushioned sole for all-day comfort.",
@@ -128,7 +128,7 @@ const PRODUCTS = [
     title: "Hooded Sweatshirt",
     category: "fashion",
     price: 29.5,
-    image: "assets/images/placeholders/placeholder-fashion.svg",
+    image: "assets/images/products/Hooded Sweatshirt.jpg",
     alt: "Grey hooded sweatshirt with a front pocket",
     description:
       "Warm fleece-lined hoodie with a kangaroo pocket and adjustable hood.",
@@ -138,7 +138,7 @@ const PRODUCTS = [
     title: "Baseball Cap",
     category: "fashion",
     price: 11.5,
-    image: "assets/images/placeholders/placeholder-fashion.svg",
+    image: "assets/images/products/Baseball Cap.jpg",
     alt: "Plain navy baseball cap",
     description:
       "Cotton cap with a curved brim and an adjustable strap that fits most sizes.",
